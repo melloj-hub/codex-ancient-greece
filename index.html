@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Codex of Ancient Wisdom — Realm IV: Ancient Greece (1200–300 BCE)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      --abyss-bg: #070b14;
+      --shadow-card: #0f172a;
+      --shadow-border: #1e293b;
+      --enlightenment-bg: #fcfaf2;
+      --enlightenment-border: #f59e0b;
+      --bronze: #b45309;
+      --gold: #f59e0b;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--abyss-bg);
+      background-image: radial-gradient(circle at 50% 0%, #172033 0%, #070b14 65%);
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    .font-classical {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    .shadow-card {
+      background: linear-gradient(145deg, #111827 0%, #0b1120 100%);
+      border: 1px solid #263248;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      color: #e2e8f0;
+    }
+
+    .enlightenment-card {
+      background: linear-gradient(145deg, #fffdf7 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.22), 0 8px 24px rgba(0, 0, 0, 0.4);
+      color: #1e293b;
+    }
+
+    .greek-border {
+      border-top: 4px solid #d97706;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.16); opacity: 1; }
+    }
+
+    .map-beacon {
+      cursor: pointer;
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pulseGlow 2.4s infinite ease-in-out;
+      transition: fill 0.2s ease;
+    }
+
+    .map-beacon:hover {
+      fill: #f59e0b;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      body * {
+        visibility: hidden;
+      }
+      #receipt-printable, #receipt-printable * {
+        visibility: visible;
+      }
+      #receipt-printable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 2px solid #0f172a !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION & PROGRESS HEADER -->
+  <header class="sticky top-0 z-40 bg-[#050811]/95 backdrop-blur-md text-white border-b-2 border-amber-600/80 shadow-2xl no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/70 flex items-center justify-center text-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.3)]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-[11px] uppercase tracking-widest text-amber-400 font-semibold">The Codex of Ancient Wisdom • MA 7.T4b</div>
+          <h1 class="font-classical text-base sm:text-lg font-bold tracking-wide text-white">Realm IV: Ancient Greece (1200–300 BCE)</h1>
+        </div>
+      </div>
+
+      <nav id="stage-stepper" class="hidden xl:flex items-center gap-1 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800"></nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="goToStage(0)" title="Click to customize your Ancient Seeker Avatar" class="hidden sm:flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-amber-500/40 px-2.5 py-1 rounded-xl transition">
+          <span id="header-avatar-preview" class="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center bg-slate-950 border border-amber-400/60"></span>
+          <span id="header-seeker-label" class="text-xs font-semibold text-amber-200 max-w-[110px] truncate">Seeker</span>
+        </button>
+
+        <div class="bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl flex items-center gap-2">
+          <span class="text-xs text-slate-400 uppercase font-semibold">Light XP</span>
+          <span id="xp-display" class="text-amber-400 font-bold text-sm sm:text-base">0</span>
+        </div>
+
+        <button onclick="toggleCodexDrawer(true)" class="bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-[0_0_15px_rgba(217,119,6,0.4)] transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg>
+          <span>My Wisdom Codex</span>
+          <span id="relic-count-badge" class="bg-slate-950 text-amber-300 text-xs font-bold px-2 py-0.5 rounded-full">0/6</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-stepper" class="xl:hidden flex items-center justify-between px-4 py-2 bg-slate-900/95 border-t border-slate-800 text-xs overflow-x-auto gap-1.5"></div>
+  </header>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="bg-slate-950 text-white border-l-4 border-amber-400 px-4 py-3 rounded-xl shadow-[0_0_25px_rgba(245,158,11,0.35)] flex items-center gap-3 max-w-sm">
+      <span class="text-amber-400 text-lg">🕯️</span>
+      <p id="toast-message" class="text-sm font-medium"></p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== STAGE 0: WELCOME & AVATAR STUDIO ==================== -->
+    <section id="stage-0" class="space-y-6">
+      <div class="shadow-card greek-border rounded-2xl overflow-hidden relative">
+        <!-- Dramatic Built-In Vector Panorama of Ancient Athens -->
+        <div class="relative h-60 sm:h-72 lg:h-80 w-full overflow-hidden bg-slate-950 border-b border-amber-600/40">
+          <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice" class="w-full h-full block" role="img" aria-label="Dramatic panorama of Ancient Athens and the Acropolis illuminated at dusk">
+            <defs>
+              <linearGradient id="athensSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#050814" />
+                <stop offset="35%" stop-color="#111936" />
+                <stop offset="68%" stop-color="#3b2645" />
+                <stop offset="88%" stop-color="#b45309" />
+                <stop offset="100%" stop-color="#fbbf24" />
+              </linearGradient>
+              <radialGradient id="sunsetGlow" cx="18%" cy="78%" r="45%">
+                <stop offset="0%" stop-color="#fde68a" stop-opacity="0.95" />
+                <stop offset="35%" stop-color="#f59e0b" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="acropolisAura" cx="55%" cy="42%" r="36%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.35" />
+                <stop offset="60%" stop-color="#d97706" stop-opacity="0.1" />
+                <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="marbleGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef3c7" />
+                <stop offset="55%" stop-color="#e7c98b" />
+                <stop offset="100%" stop-color="#926c38" />
+              </linearGradient>
+              <linearGradient id="cliffRock" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#473c32" />
+                <stop offset="50%" stop-color="#29221c" />
+                <stop offset="100%" stop-color="#0b1120" />
+              </linearGradient>
+            </defs>
+
+            <rect width="1200" height="380" fill="url(#athensSky)" />
+            <rect width="1200" height="380" fill="url(#sunsetGlow)" />
+            <rect width="1200" height="380" fill="url(#acropolisAura)" />
+
+            <g fill="#fef3c7" opacity="0.75">
+              <circle cx="140" cy="45" r="1.3" />
+              <circle cx="290" cy="32" r="1.6" />
+              <circle cx="460" cy="52" r="1.2" />
+              <circle cx="640" cy="28" r="1.8" />
+              <circle cx="820" cy="44" r="1.4" />
+              <circle cx="980" cy="35" r="1.7" />
+              <circle cx="1110" cy="60" r="1.3" />
+            </g>
+
+            <path d="M0,255 L140,210 L290,235 L430,200 L560,225 L780,185 L960,150 L1100,180 L1200,165 L1200,380 L0,380 Z" fill="#161b2e" opacity="0.85" />
+            <path d="M0,262 L360,262 L320,315 L0,315 Z" fill="#0c243c" />
+            <path d="M25,274 Q120,270 215,276 T320,274" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.55" />
+            <path d="M55,286 Q150,282 245,288" fill="none" stroke="#f59e0b" stroke-width="1.2" opacity="0.4" />
+            <g transform="translate(155,263)" fill="#070b14">
+              <path d="M0,8 L28,8 L33,4 L26,10 L3,10 Z" />
+              <path d="M14,8 L14,0 L22,5 L14,6 Z" fill="#1e293b" />
+            </g>
+
+            <!-- Acropolis Citadel -->
+            <path d="M355,265 L405,195 L445,162 L495,152 L835,152 L890,175 L955,225 L1015,275 L340,275 Z" fill="url(#cliffRock)" stroke="#6b5844" stroke-width="1.5" />
+            <path d="M445,162 L475,215 L455,255 M565,154 L585,205 L570,250 M725,154 L705,210 L735,255 M835,152 L855,200 L840,248" fill="none" stroke="#171310" stroke-width="2.5" opacity="0.7" />
+
+            <!-- Statue of Athena Promachos -->
+            <g transform="translate(520,104)">
+              <rect x="4" y="36" width="12" height="12" fill="#926c38" />
+              <path d="M6,36 L8,14 L12,14 L14,36 Z" fill="#fbbf24" />
+              <circle cx="10" cy="11" r="3" fill="#fde68a" />
+              <path d="M8,8 L10,3 L12,8 Z" fill="#f59e0b" />
+              <line x1="16" y1="44" x2="16" y2="0" stroke="#fef3c7" stroke-width="1.5" />
+              <circle cx="16" cy="0" r="2.2" fill="#ffffff" />
+              <ellipse cx="4" cy="24" rx="3" ry="6" fill="#d97706" />
+            </g>
+
+            <!-- Erechtheion -->
+            <g transform="translate(442,126)">
+              <polygon points="0,10 34,2 68,10" fill="#d97706" />
+              <rect x="4" y="10" width="60" height="16" fill="url(#marbleGold)" />
+              <g stroke="#785322" stroke-width="1.5">
+                <line x1="10" y1="10" x2="10" y2="26" />
+                <line x1="22" y1="10" x2="22" y2="26" />
+                <line x1="34" y1="10" x2="34" y2="26" />
+                <line x1="46" y1="10" x2="46" y2="26" />
+                <line x1="58" y1="10" x2="58" y2="26" />
+              </g>
+            </g>
+
+            <!-- The Parthenon -->
+            <g transform="translate(585,96)">
+              <rect x="-6" y="50" width="212" height="6" fill="#b48a4e" />
+              <rect x="-3" y="46" width="206" height="4" fill="#d6b376" />
+              <polygon points="-4,16 100,-4 204,16" fill="#f59e0b" stroke="#78350f" stroke-width="1" />
+              <polygon points="8,15 100,0 192,15" fill="#fef3c7" />
+              <rect x="0" y="16" width="200" height="5" fill="#d9a75c" />
+              <rect x="6" y="21" width="188" height="25" fill="#451a03" />
+              <rect x="35" y="23" width="130" height="23" fill="#f59e0b" opacity="0.35" />
+              <g fill="url(#marbleGold)">
+                <rect x="4" y="21" width="6" height="25" />
+                <rect x="17" y="21" width="6" height="25" />
+                <rect x="30" y="21" width="6" height="25" />
+                <rect x="43" y="21" width="6" height="25" />
+                <rect x="56" y="21" width="6" height="25" />
+                <rect x="69" y="21" width="6" height="25" />
+                <rect x="82" y="21" width="6" height="25" />
+                <rect x="95" y="21" width="6" height="25" />
+                <rect x="108" y="21" width="6" height="25" />
+                <rect x="121" y="21" width="6" height="25" />
+                <rect x="134" y="21" width="6" height="25" />
+                <rect x="147" y="21" width="6" height="25" />
+                <rect x="160" y="21" width="6" height="25" />
+                <rect x="173" y="21" width="6" height="25" />
+                <rect x="186" y="21" width="6" height="25" />
+              </g>
+            </g>
+
+            <!-- Propylaea -->
+            <g transform="translate(412,148)">
+              <polygon points="0,8 22,2 44,8" fill="#d9a75c" />
+              <rect x="3" y="8" width="38" height="14" fill="url(#marbleGold)" />
+              <path d="M5,22 L-15,44 L25,44 L38,22 Z" fill="#785e3c" opacity="0.85" />
+            </g>
+
+            <!-- Lower City & Agora -->
+            <g fill="#161e31" stroke="#334155" stroke-width="0.8">
+              <rect x="260" y="275" width="42" height="22" />
+              <polygon points="258,275 281,266 304,275" fill="#78350f" />
+              <rect x="310" y="280" width="55" height="26" />
+              <rect x="375" y="268" width="64" height="28" />
+              <polygon points="372,268 407,257 442,268" fill="#92400e" />
+              <g transform="translate(650,278)">
+                <polygon points="-4,10 110,0 224,10" fill="#78350f" />
+                <rect x="0" y="10" width="220" height="24" fill="#1e293b" />
+                <g stroke="#d9a75c" stroke-width="2">
+                  <line x1="12" y1="10" x2="12" y2="34" />
+                  <line x1="32" y1="10" x2="32" y2="34" />
+                  <line x1="52" y1="10" x2="52" y2="34" />
+                  <line x1="72" y1="10" x2="72" y2="34" />
+                  <line x1="92" y1="10" x2="92" y2="34" />
+                  <line x1="112" y1="10" x2="112" y2="34" />
+                  <line x1="132" y1="10" x2="132" y2="34" />
+                  <line x1="152" y1="10" x2="152" y2="34" />
+                  <line x1="172" y1="10" x2="172" y2="34" />
+                  <line x1="192" y1="10" x2="192" y2="34" />
+                  <line x1="210" y1="10" x2="210" y2="34" />
+                </g>
+              </g>
+              <rect x="900" y="274" width="60" height="28" />
+              <polygon points="898,274 930,264 962,274" fill="#78350f" />
+              <rect x="972" y="282" width="75" height="30" />
+            </g>
+
+            <path d="M0,335 L420,318 L790,328 L1200,310 L1200,380 L0,380 Z" fill="#090e1a" />
+            <path d="M350,322 L760,332 L760,348 L350,338 Z" fill="#1e293b" stroke="#475569" stroke-width="1" />
+
+            <g>
+              <circle cx="340" cy="296" r="4" fill="#fbbf24" />
+              <circle cx="340" cy="296" r="11" fill="#f59e0b" opacity="0.3" />
+              <circle cx="545" cy="292" r="4.5" fill="#fbbf24" />
+              <circle cx="545" cy="292" r="13" fill="#f59e0b" opacity="0.35" />
+              <circle cx="885" cy="295" r="4" fill="#fbbf24" />
+              <circle cx="885" cy="295" r="11" fill="#f59e0b" opacity="0.3" />
+              <circle cx="685" cy="312" r="4.5" fill="#fef08a" />
+              <circle cx="685" cy="312" r="15" fill="#f59e0b" opacity="0.4" />
+            </g>
+          </svg>
+
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b1120] via-transparent to-slate-950/45 pointer-events-none"></div>
+          <div class="absolute top-3 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+            <span class="bg-slate-950/80 backdrop-blur-xs text-amber-300 border border-amber-500/40 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+              🕯️ Out of the Shadows • The Acropolis of Athens at Dusk
+            </span>
+          </div>
+          <div class="absolute bottom-3 left-4 right-4 text-center">
+            <span class="inline-block bg-amber-500/20 backdrop-blur-xs text-amber-300 border border-amber-500/50 text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full shadow-lg">
+              7th Grade World Geography &amp; Ancient Civilizations
+            </span>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-10 pt-5 sm:pt-6">
+          <div class="max-w-3xl mx-auto text-center space-y-4">
+            <h2 class="font-classical text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+              Seeking the Wisdom of the Ancients for How to Live a Skillful and Rewarding Life
+            </h2>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+              History is full of shadow—civilizations collapsing into dark ages, ruthless betrayals, civil wars, and leaders consumed by pride. Yet out of the darkness of ancient Greece (<strong>1200–300 BCE</strong>), poets, scientists, and philosophers lit lanterns of wisdom that still guide us out of confusion today.
+            </p>
+          </div>
+
+          <!-- Registration & Customizable Avatar Studio -->
+          <div class="max-w-3xl mx-auto mt-8 bg-slate-950/95 text-white rounded-2xl p-6 shadow-2xl border border-amber-600/40 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <div>
+                <h3 class="font-classical text-lg font-bold text-amber-400">Forge Your Ancient Seeker &amp; Light Your Lantern</h3>
+                <p class="text-xs text-slate-400">Zero-Login Pass • Customize your cross-civilization archetype and enter your name.</p>
+              </div>
+              <span class="text-xs bg-slate-900 text-amber-300 px-2.5 py-1 rounded-lg border border-amber-500/30">Option A Receipt Mode</span>
+            </div>
+
+            <!-- Avatar Studio -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+              <div class="md:col-span-4 flex flex-col items-center text-center">
+                <div id="avatar-studio-preview" class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl border-2 border-amber-500 shadow-[0_0_25px_rgba(245,158,11,0.25)] overflow-hidden bg-slate-950 flex items-center justify-center"></div>
+                <div id="avatar-archetype-title" class="font-classical text-sm font-bold text-amber-300 mt-2.5">Greek Philosopher</div>
+                <div id="avatar-archetype-realm" class="text-[11px] text-slate-400">Realm IV • Athens</div>
+              </div>
+
+              <div class="md:col-span-8 space-y-3">
+                <div>
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1.5">1. Choose Your Ancient Archetype (Across All Realms):</label>
+                  <div id="avatar-archetype-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">2. Tunic / Armor Color</label>
+                    <div id="avatar-color-swatches" class="flex items-center gap-1.5"></div>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">3. Headpiece / Crown</label>
+                    <select id="avatar-headgear" onchange="updateAvatarPart('headgear', this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-500">
+                      <option value="default">Archetype Classic</option>
+                      <option value="laurel">Golden Laurel Wreath</option>
+                      <option value="helmet">Crested Bronze Helm</option>
+                      <option value="turban">Royal Silk Turban</option>
+                      <option value="topknot">Scholar Topknot</option>
+                      <option value="none">Bareheaded</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">4. Wisdom Emblem</label>
+                    <select id="avatar-emblem" onchange="updateAvatarPart('emblem', this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-500">
+                      <option value="lantern">🕯️ Lantern of Truth</option>
+                      <option value="owl">🦉 Owl of Athena</option>
+                      <option value="scroll">📜 Ancient Scroll</option>
+                      <option value="shield">🛡️ Hoplite Shield</option>
+                      <option value="lotus">🪷 Lotus of Peace</option>
+                      <option value="compass">🧭 Navigator Compass</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-1">
+                <label class="block text-xs font-semibold text-slate-300 mb-1">First Name</label>
+                <input id="input-first-name" type="text" maxlength="20" placeholder="e.g., Maya" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Last Initial</label>
+                <input id="input-last-initial" type="text" maxlength="2" placeholder="e.g., R" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm uppercase focus:outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Class Period</label>
+                <select id="input-period" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-500">
+                  <option value="Period A">Period A</option>
+                  <option value="Period B">Period B</option>
+                  <option value="Period C">Period C</option>
+                  <option value="Period D">Period D</option>
+                  <option value="Period E">Period E</option>
+                  <option value="Period F">Period F</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="start-error" class="hidden text-xs text-rose-400 font-medium">
+              Please enter your First Name and Last Initial (or click Quick Guest Preview).
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button onclick="startJourney(false)" class="flex-1 bg-amber-600 hover:bg-amber-500 text-white font-bold py-3 px-5 rounded-xl shadow-[0_0_20px_rgba(217,119,6,0.4)] transition text-sm">
+                Enter the Shadows of Realm IV →
+              </button>
+              <button onclick="startJourney(true)" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold py-3 px-4 rounded-xl transition text-xs">
+                Quick Guest Preview
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 1: SCOUT THE TERRAIN ==================== -->
+    <section id="stage-1" class="hidden space-y-6">
+      <div class="shadow-card greek-border rounded-2xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Stage 1 of 7 • MA Standards 7.T4b.1 &amp; 7.T4b.2</span>
+            <h2 class="font-classical text-2xl font-bold text-white">Scout the Terrain: Sea, Mountains &amp; Colonies</h2>
+          </div>
+          <span id="stage1-badge" class="bg-slate-900 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-full border border-slate-700">
+            Beacons Explored: 0/5
+          </span>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-300 mb-5 leading-relaxed">
+          Unlike river-valley civilizations in Egypt or China, Greece is a jagged, mountainous peninsula jutting into the <strong>Mediterranean, Aegean, and Ionian Seas</strong>—with the longest coastline in Europe and hundreds of islands. <strong>Click all 5 glowing map beacons</strong> to uncover how geography shaped Greek life.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-[#06182c] rounded-2xl p-3 border border-slate-700 shadow-inner relative">
+            <svg viewBox="0 0 640 420" class="w-full h-auto rounded-xl select-none" role="img" aria-label="Interactive Historical Map of Ancient Greece and the Eastern Mediterranean">
+              <rect width="640" height="420" fill="#0b2948" />
+              <g stroke="#164270" stroke-width="1" stroke-dasharray="4 4">
+                <line x1="0" y1="105" x2="640" y2="105" />
+                <line x1="0" y1="210" x2="640" y2="210" />
+                <line x1="0" y1="315" x2="640" y2="315" />
+                <line x1="160" y1="0" x2="160" y2="420" />
+                <line x1="320" y1="0" x2="320" y2="420" />
+                <line x1="480" y1="0" x2="480" y2="420" />
+              </g>
+
+              <path d="M0,40 L55,70 L78,125 L55,155 L28,140 L0,165 Z" fill="#c7b593" stroke="#786646" stroke-width="1.5" />
+              <text x="10" y="95" fill="#292115" font-size="10" font-weight="bold">ITALY / SICILY</text>
+              <text x="8" y="108" fill="#3d3220" font-size="8">(Greek Colonies)</text>
+
+              <path d="M120,0 L345,0 L355,48 L315,72 L292,102 L272,135 L298,162 L285,182 L255,172 L245,195 L268,225 L252,255 L220,250 L205,222 L212,190 L185,165 L162,120 L132,65 Z" fill="#d4c3a3" stroke="#6e5d3e" stroke-width="1.8" />
+              <path d="M180,85 L192,65 L204,85 M200,115 L214,92 L228,115 M215,148 L228,128 L240,148 M222,215 L234,198 L246,215" fill="none" stroke="#857150" stroke-width="2" stroke-linecap="round" />
+
+              <path d="M242,302 L322,298 L330,312 L245,316 Z" fill="#d4c3a3" stroke="#6e5d3e" stroke-width="1.5" />
+              <text x="272" y="311" fill="#292115" font-size="9" font-weight="bold">CRETE</text>
+
+              <circle cx="315" cy="185" r="5" fill="#d4c3a3" stroke="#6e5d3e" />
+              <circle cx="332" cy="205" r="6" fill="#d4c3a3" stroke="#6e5d3e" />
+              <circle cx="310" cy="222" r="5" fill="#d4c3a3" stroke="#6e5d3e" />
+              <circle cx="348" cy="235" r="6" fill="#d4c3a3" stroke="#6e5d3e" />
+              <circle cx="362" cy="162" r="6" fill="#d4c3a3" stroke="#6e5d3e" />
+
+              <path d="M385,45 L640,35 L640,260 L465,255 L415,242 L385,205 L395,155 L372,115 L385,75 Z" fill="#d9b98c" stroke="#78582c" stroke-width="1.8" />
+              <text x="470" y="130" fill="#3d280d" font-size="12" font-weight="bold">ANATOLIA (ASIA MINOR)</text>
+              <text x="475" y="146" fill="#4f3512" font-size="10">Persian Empire &amp; Ionian Cities</text>
+
+              <path d="M330,420 L355,382 L540,375 L640,385 L640,420 Z" fill="#d9c6a5" stroke="#786646" stroke-width="1.5" />
+              <text x="480" y="405" fill="#292115" font-size="10" font-weight="bold">NORTH AFRICA / EGYPT</text>
+
+              <path d="M278,180 Q335,190 385,175" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5 4" />
+              <path d="M250,185 Q140,210 55,148" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5 4" />
+              <path d="M278,180 Q340,290 455,375" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5 4" />
+
+              <text x="125" y="245" fill="#7dd3fc" font-size="11" font-style="italic" font-weight="600">IONIAN SEA</text>
+              <text x="305" y="140" fill="#7dd3fc" font-size="11" font-style="italic" font-weight="600">AEGEAN SEA</text>
+              <text x="155" y="360" fill="#7dd3fc" font-size="12" font-style="italic" font-weight="bold">MEDITERRANEAN SEA</text>
+
+              <text x="287" y="176" fill="#0f172a" font-size="10" font-weight="bold">Athens</text>
+              <text x="200" y="242" fill="#0f172a" font-size="10" font-weight="bold">Sparta</text>
+              <text x="210" y="182" fill="#0f172a" font-size="9" font-weight="bold">Corinth</text>
+
+              <g onclick="selectMapBeacon('mountains')" class="map-beacon" id="beacon-mountains">
+                <circle cx="212" cy="122" r="13" fill="#d97706" stroke="#ffffff" stroke-width="2.5" />
+                <text x="212" y="126" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">1</text>
+              </g>
+              <g onclick="selectMapBeacon('corinth')" class="map-beacon" id="beacon-corinth">
+                <circle cx="246" cy="186" r="13" fill="#d97706" stroke="#ffffff" stroke-width="2.5" />
+                <text x="246" y="190" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">2</text>
+              </g>
+              <g onclick="selectMapBeacon('athens')" class="map-beacon" id="beacon-athens">
+                <circle cx="277" cy="177" r="13" fill="#d97706" stroke="#ffffff" stroke-width="2.5" />
+                <text x="277" y="181" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">3</text>
+              </g>
+              <g onclick="selectMapBeacon('sparta')" class="map-beacon" id="beacon-sparta">
+                <circle cx="236" cy="234" r="13" fill="#d97706" stroke="#ffffff" stroke-width="2.5" />
+                <text x="236" y="238" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">4</text>
+              </g>
+              <g onclick="selectMapBeacon('colonies')" class="map-beacon" id="beacon-colonies">
+                <circle cx="385" cy="172" r="13" fill="#d97706" stroke="#ffffff" stroke-width="2.5" />
+                <text x="385" y="176" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">5</text>
+              </g>
+            </svg>
+            <div class="flex flex-wrap items-center justify-between text-[11px] text-slate-300 mt-2 px-1">
+              <span>🟡 Click numbered beacons (1–5) to inspect</span>
+              <span>--- Maritime Trade &amp; Colony Routes (1200–300 BCE)</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-slate-900/90 rounded-2xl p-5 border border-slate-700 min-h-[290px] flex flex-col justify-between">
+            <div id="beacon-content">
+              <div class="inline-block bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold px-2.5 py-1 rounded-lg mb-2">
+                Field Note Viewer
+              </div>
+              <h3 class="font-classical text-xl font-bold text-white mb-2">Select a Beacon on the Map</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Click any of the 5 numbered gold circles on the Mediterranean map to examine how mountains, harbors, and sea lanes shaped independent Greek city-states (<em>poleis</em>) and trade networks.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap gap-1.5">
+              <button onclick="selectMapBeacon('mountains')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-600 font-semibold text-slate-200 transition">1. Mountains</button>
+              <button onclick="selectMapBeacon('corinth')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-600 font-semibold text-slate-200 transition">2. Corinth</button>
+              <button onclick="selectMapBeacon('athens')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-600 font-semibold text-slate-200 transition">3. Athens</button>
+              <button onclick="selectMapBeacon('sparta')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-600 font-semibold text-slate-200 transition">4. Sparta</button>
+              <button onclick="selectMapBeacon('colonies')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-600 font-semibold text-slate-200 transition">5. Colonies</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eastern Mediterranean Cartographer Warm-Up -->
+      <div class="shadow-card rounded-2xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Cartographer Warm-Up • Physical &amp; Political Geography</span>
+            <h3 class="font-classical text-xl font-bold text-white">Eastern Mediterranean Geographic Pinpoint Check</h3>
+          </div>
+          <span id="map-label-badge" class="text-xs bg-slate-900 text-amber-300 border border-slate-700 px-3 py-1 rounded-full font-bold">0/4 Matched</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 mb-4">
+          Match each key landmark on the map above to its geographic description (+25 XP bonus when all 4 match!):
+        </p>
+        <div id="map-labeling-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Part B: Applied Geography Challenges -->
+      <div class="shadow-card rounded-2xl p-6">
+        <h3 class="font-classical text-xl font-bold text-white mb-1">Part B: Geography &amp; Skillful Living Check</h3>
+        <p class="text-sm text-slate-400 mb-5">Answer all 3 challenges to unlock <strong class="text-amber-400">Wisdom Relic #1: The Navigator's Compass</strong>.</p>
+
+        <div id="stage1-questions" class="space-y-5"></div>
+
+        <div class="mt-6 flex items-center justify-between">
+          <button onclick="goToStage(0)" class="text-sm font-semibold text-slate-300 hover:text-white px-4 py-2 rounded-xl border border-slate-700 bg-slate-900">
+            ← Back
+          </button>
+          <button id="stage1-next-btn" onclick="completeStage1()" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition text-sm">
+            Claim Relic #1 &amp; Continue to Stage 2 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: CHRONICLE OF COLLAPSE, DARK AGE & HOMER ==================== -->
+    <section id="stage-2" class="hidden space-y-6">
+      <div class="shadow-card greek-border rounded-2xl p-6 space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Stage 2 of 7 • Historical Context (c. 1600–700 BCE)</span>
+            <h2 class="font-classical text-2xl font-bold text-white">From Bronze Age Collapse to Homer's Epics</h2>
+          </div>
+          <span class="bg-slate-900 text-amber-300 border border-slate-700 text-xs font-bold px-3 py-1.5 rounded-full">
+            Why There Is a Gap Before Classical Greece
+          </span>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Before Athens built the Parthenon or Sparta trained its hoplites, an earlier Greek world rose, fell into sudden catastrophe, and spent centuries in darkness. Understanding this <strong>400-year gap</strong> explains why Homer's epics meant so much to later Greeks. <strong>Click each era below to trace how light returned after collapse:</strong>
+        </p>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <button onclick="showEraTab('bronze')" id="era-tab-bronze" class="bg-amber-600 text-white text-xs font-bold py-3 px-3 rounded-xl transition text-left">
+            <div class="text-[10px] opacity-80">c. 1600–1200 BCE</div>
+            <div>1. Mycenaean Bronze Age</div>
+          </button>
+          <button onclick="showEraTab('collapse')" id="era-tab-collapse" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold py-3 px-3 rounded-xl transition text-left">
+            <div class="text-[10px] text-rose-400">c. 1200–1150 BCE</div>
+            <div>2. Bronze Age Collapse</div>
+          </button>
+          <button onclick="showEraTab('darkage')" id="era-tab-darkage" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold py-3 px-3 rounded-xl transition text-left">
+            <div class="text-[10px] text-slate-400">c. 1150–800 BCE</div>
+            <div>3. The Greek Dark Age</div>
+          </button>
+          <button onclick="showEraTab('archaic')" id="era-tab-archaic" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold py-3 px-3 rounded-xl transition text-left">
+            <div class="text-[10px] text-amber-400">c. 800–500 BCE</div>
+            <div>4. Archaic Rebirth &amp; Homer</div>
+          </button>
+        </div>
+
+        <div id="era-detail-display" class="bg-slate-900/95 border border-slate-700 rounded-2xl p-5 text-sm text-slate-200 leading-relaxed"></div>
+
+        <!-- Illuminated Lantern Section: Homer -->
+        <div class="enlightenment-card rounded-2xl p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-300 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🕯️</span>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-800">Lantern of Enlightenment • MA 7.T4b.6 &amp; 7.T4b.7b</div>
+                <h3 class="font-classical text-xl font-bold text-slate-950">Homer, The Iliad &amp; The Odyssey: Wisdom Out of the Dark Age</h3>
+              </div>
+            </div>
+            <span class="text-xs bg-amber-900 text-amber-100 font-bold px-3 py-1 rounded-full">8th Century BCE</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+            As Greece emerged from the Dark Age and adopted a new <strong>alphabet</strong>, the blind poet <strong>Homer</strong> wove centuries of oral memory about the lost Bronze Age Trojan War into two monumental <strong>epic poems</strong>. Later Greeks looked back at Homer's heroes as mirrors of human nature—showing both how pride destroys and how wisdom saves.
+          </p>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-slate-900 text-white rounded-2xl p-5 border border-slate-800 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Epic I • Shadow of Rage</span>
+                  <span class="text-xs bg-rose-950 border border-rose-800 px-2.5 py-0.5 rounded-full text-rose-200">The Trojan War</span>
+                </div>
+                <h4 class="font-classical text-lg font-bold text-amber-300 mb-2">⚔️ The Iliad: "The Wrath of Achilles"</h4>
+                <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                  During the 10-year siege of <strong>Troy</strong>, Greek commander Agamemnon insults Greece's greatest warrior, <strong>Achilles</strong>. Consumed by wounded pride, Achilles abandons his comrades—watching stubbornly as Trojan prince <strong>Hector</strong> drives the Greeks back to their ships.
+                </p>
+                <ul class="space-y-1.5 text-xs text-slate-200 bg-slate-950/70 rounded-xl p-3 border border-slate-800">
+                  <li><strong>Tragic Cost:</strong> When Achilles's best friend <strong>Patroclus</strong> enters battle in Achilles's armor and is killed by Hector, Achilles's grief explodes into vengeful fury—before an arrow strikes his vulnerable heel.</li>
+                  <li><strong>Lesson for Skillful Living:</strong> Unchecked anger and ego ("the wrath of Achilles") destroy not only enemies, but the people we care about most.</li>
+                </ul>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-800 text-[11px] text-amber-200/80 italic">
+                "Sing, Goddess, the anger of Peleus' son Achilles and its devastation..."
+              </div>
+            </div>
+
+            <div class="bg-white text-slate-900 rounded-2xl p-5 border-2 border-amber-400 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Epic II • Light of Foresight</span>
+                  <span class="text-xs bg-amber-100 px-2.5 py-0.5 rounded-full text-amber-900 font-semibold">10-Year Voyage Home</span>
+                </div>
+                <h4 class="font-classical text-lg font-bold text-slate-950 mb-2">⛵ The Odyssey: Wit, Patience &amp; Self-Control</h4>
+                <p class="text-xs text-slate-700 leading-relaxed mb-3">
+                  After devising the <strong>Trojan Horse</strong>, King <strong>Odysseus</strong> spends 10 perilous years trying to return home to his wife <strong>Penelope</strong>—facing monsters, angry gods, and deadly temptations.
+                </p>
+                <ul class="space-y-1.5 text-xs text-slate-800 bg-amber-50 rounded-xl p-3 border border-amber-200">
+                  <li><strong>Outsmarting the Cyclops:</strong> Trapped by the giant Polyphemus, Odysseus uses brains over brawn—calling himself <em>"Nobody"</em> so no neighboring Cyclopes come to the monster's rescue.</li>
+                  <li><strong>Resisting the Sirens:</strong> Knowing he cannot resist the Sirens' enchanting song on willpower alone, Odysseus plugs his crew's ears with beeswax and has himself tied to the ship's mast.</li>
+                  <li><strong>Lesson for Skillful Living:</strong> True wisdom means planning ahead for temptations and using intelligence rather than brute force.</li>
+                </ul>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-amber-200 text-[11px] text-amber-900 italic">
+                "Tell me, Muse, of the man of many ways, who was driven far journeys..."
+              </div>
+            </div>
+          </div>
+
+          <div id="homer-quiz-box" class="bg-white/90 border border-amber-300 rounded-xl p-4"></div>
+        </div>
+
+        <div class="mt-6 flex items-center justify-between">
+          <button onclick="goToStage(1)" class="text-sm font-semibold text-slate-300 hover:text-white px-4 py-2 rounded-xl border border-slate-700 bg-slate-900">
+            ← Stage 1
+          </button>
+          <button onclick="completeStage2Timeline()" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition text-sm">
+            Claim Relic #2 &amp; Continue to Stage 3 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: POLIS, POWER & CONFLICT ==================== -->
+    <section id="stage-3" class="hidden space-y-6">
+      <div class="shadow-card greek-border rounded-2xl p-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Stage 3 of 7 • MA Standards 7.T4b.3, 7.T4b.4 &amp; 7.T4b.5</span>
+        <h2 class="font-classical text-2xl font-bold text-white mb-2">Polis, Power &amp; Intrigue: Athens, Sparta &amp; Rival Wars</h2>
+        <p class="text-sm sm:text-base text-slate-300 mb-5 leading-relaxed">
+          Emerging from the Dark Age, Greek city-states (<strong>poleis</strong>) wrestled with a timeless question: <em>Who should hold power?</em> Some fell under harsh <strong>tyrants</strong> or rigid <strong>oligarchies</strong>, while Athens forged an experimental <strong>direct democracy</strong>—yet internal rivalry and betrayal eventually plunged Greece into devastating wars.
+        </p>
+
+        <!-- 5 Democratic Pillars Explorer -->
+        <div class="mb-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">Click the 5 Pillars of Greek Political Thought (MA 7.T4b.3)</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-3">
+            <button onclick="showPillar('polis')" class="pillar-btn bg-amber-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition">1. The Polis</button>
+            <button onclick="showPillar('voting')" class="pillar-btn bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold py-2.5 px-3 rounded-xl transition">2. Voting Rights</button>
+            <button onclick="showPillar('legislative')" class="pillar-btn bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold py-2.5 px-3 rounded-xl transition">3. Legislative Bodies</button>
+            <button onclick="showPillar('constitution')" class="pillar-btn bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold py-2.5 px-3 rounded-xl transition">4. Constitution</button>
+            <button onclick="showPillar('ruleoflaw')" class="pillar-btn bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold py-2.5 px-3 rounded-xl transition col-span-2 sm:col-span-1">5. Rule of Law</button>
+          </div>
+          <div id="pillar-display" class="bg-slate-900/95 border border-slate-700 rounded-xl p-4 text-sm text-slate-200 leading-relaxed"></div>
+        </div>
+
+        <!-- 4 Governments of Ancient Greece Crisis Lab -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-5 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Political Evolution • MA 7.T4b.3</span>
+              <h3 class="font-classical text-lg font-bold text-white">Four Forms of Greek Government</h3>
+            </div>
+            <span class="text-xs text-slate-400">Click each system to compare how power shifted</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+            <button onclick="showGovType('monarchy')" id="gov-btn-monarchy" class="bg-amber-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition">👑 Monarchy</button>
+            <button onclick="showGovType('oligarchy')" id="gov-btn-oligarchy" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold py-2.5 px-3 rounded-xl transition">⚔️ Oligarchy</button>
+            <button onclick="showGovType('tyranny')" id="gov-btn-tyranny" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold py-2.5 px-3 rounded-xl transition">🔥 Tyranny</button>
+            <button onclick="showGovType('democracy')" id="gov-btn-democracy" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold py-2.5 px-3 rounded-xl transition">🏛️ Direct Democracy</button>
+          </div>
+          <div id="gov-type-display" class="bg-slate-900 border border-slate-700 rounded-xl p-4 text-xs sm:text-sm text-slate-200 leading-relaxed"></div>
+        </div>
+
+        <!-- Primary Source Quotes -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+          <blockquote class="bg-slate-900/90 border-l-4 border-sky-400 rounded-r-xl p-4 text-xs sm:text-sm text-slate-200">
+            <p class="italic mb-1.5">"Our constitution does not copy the laws of neighboring states; we are rather a pattern to others than imitators ourselves. Its administration favors the many instead of the few; this is why it is called a democracy."</p>
+            <footer class="text-[11px] font-bold text-sky-300 uppercase">— Pericles, Funeral Oration (431 BCE)</footer>
+          </blockquote>
+          <blockquote class="bg-slate-900/90 border-l-4 border-rose-400 rounded-r-xl p-4 text-xs sm:text-sm text-slate-200">
+            <p class="italic mb-1.5">"In peace, sons bury their fathers. In war, fathers bury their sons."</p>
+            <footer class="text-[11px] font-bold text-rose-300 uppercase">— Herodotus, Histories (Reflecting on the Persian Wars)</footer>
+          </blockquote>
+        </div>
+
+        <!-- Athens vs Sparta Side-by-Side Comparison -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="bg-slate-900/95 text-white rounded-2xl p-5 border border-sky-800/70">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-classical text-lg font-bold text-sky-300">🦉 Athens: Direct Democracy &amp; Shadow</h3>
+              <span class="text-[11px] bg-sky-950 border border-sky-800 px-2 py-0.5 rounded-full text-sky-200">Naval Empire</span>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <li><strong class="text-white">Government:</strong> Direct democracy—free adult male citizens voted directly on laws in the Assembly (<em>Ekklesia</em>) and served on juries.</li>
+              <li><strong class="text-white">Daily Life &amp; Education:</strong> Boys studied reading, music, public speaking, and philosophy; strong navy and booming sea trade.</li>
+              <li><strong class="text-white">Status of Women:</strong> Could not vote, own major property, or speak in court; expected to manage the household out of public view.</li>
+              <li><strong class="text-white">Enslaved People:</strong> Roughly one-third of Athens's population was enslaved in homes, workshops, and silver mines—the hidden labor behind citizens' free time.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-900/95 text-white rounded-2xl p-5 border border-rose-800/70">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-classical text-lg font-bold text-rose-300">🛡️ Sparta: Military Oligarchy &amp; Fear</h3>
+              <span class="text-[11px] bg-rose-950 border border-rose-800 px-2 py-0.5 rounded-full text-rose-200">Peloponnese</span>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <li><strong class="text-white">Government:</strong> Military oligarchy—two hereditary kings led armies, while a Council of Elders (<em>Gerousia</em>) and 5 elected Ephors held real power.</li>
+              <li><strong class="text-white">Daily Life &amp; Education:</strong> Boys entered harsh military barracks (the <em>Agoge</em>) at age 7; obedience and endurance came above all else.</li>
+              <li><strong class="text-white">Status of Women:</strong> Received athletic training, could own and inherit land, and spoke freely in public—far more legal independence than Athenian women.</li>
+              <li><strong class="text-white">Enslaved People (Helots):</strong> Conquered neighbors forced to farm Spartan land; outnumbered Spartans ~7 to 1, trapping Sparta in constant fear of rebellion.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Embedded TED-Ed Video on Sparta -->
+        <div class="bg-slate-950/90 border border-rose-900/60 rounded-2xl p-5 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400">TED-Ed Investigation • Inside Sparta</span>
+              <h4 class="font-classical text-base sm:text-lg font-bold text-white">This Is Sparta: Fierce Warriors of the Ancient World</h4>
+            </div>
+            <a href="https://youtu.be/M7V1a1I5BL0?si=FoB4FjC4u4ccSSo0" target="_blank" rel="noopener noreferrer" class="bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">Watch in New Tab ↗</a>
+          </div>
+          <div class="aspect-video w-full max-w-3xl mx-auto rounded-xl overflow-hidden border border-slate-800 bg-black relative">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/M7V1a1I5BL0?rel=0" title="TED-Ed: This is Sparta" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-2 text-center">
+            If the embedded player shows an error inside this preview window or on a school filter, click <a href="https://youtu.be/M7V1a1I5BL0?si=FoB4FjC4u4ccSSo0" target="_blank" rel="noopener noreferrer" class="text-rose-300 underline font-semibold">Watch in New Tab ↗</a>.
+          </p>
+        </div>
+
+        <!-- Supporting Question Check -->
+        <div class="enlightenment-card rounded-2xl p-5 mb-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">🕯️ MA Supporting Question Investigation</div>
+          <h4 class="font-classical text-base sm:text-lg font-bold text-slate-950 mb-3">
+            "How does the democracy of Athens compare to the democracies of today?"
+          </h4>
+          <div id="democracy-compare-quiz" class="space-y-3"></div>
+        </div>
+
+        <!-- Wars That Shaped Greece -->
+        <h3 class="font-classical text-xl font-bold text-white mb-2">Wars of Survival &amp; Betrayal (490–404 BCE)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="bg-slate-900/95 border border-slate-700 rounded-xl p-4">
+            <div class="text-xs font-bold text-amber-400 uppercase">490–480 BCE • External Invasion</div>
+            <h4 class="font-classical font-bold text-base text-white mt-1">The Persian Wars</h4>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Persian Kings <strong>Darius</strong> and <strong>Xerxes</strong> invaded Greece. Rival city-states united—holding the narrow pass at <strong>Thermopylae</strong> (King Leonidas) and crushing the Persian fleet at <strong>Salamis</strong> after Marathon. Historian <strong>Herodotus</strong> preserved the drama, though historians weigh Greek pride against Persian accounts.
+            </p>
+          </div>
+          <div class="bg-slate-900/95 border border-rose-900/70 rounded-xl p-4">
+            <div class="text-xs font-bold text-rose-400 uppercase">431–404 BCE • Civil War &amp; Downfall</div>
+            <h4 class="font-classical font-bold text-base text-white mt-1">The Peloponnesian War</h4>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Grown arrogant after defeating Persia, Athens bullied smaller allies, sparking a 27-year civil war with Sparta. Plague, betrayal (such as Athenian general Alcibiades switching sides), and greed shattered Athens—leaving Greece divided and exhausted.
+            </p>
+          </div>
+        </div>
+
+        <div id="stage3-polis-questions" class="space-y-4 pt-2 border-t border-slate-800"></div>
+
+        <div class="mt-6 flex items-center justify-between">
+          <button onclick="goToStage(2)" class="text-sm font-semibold text-slate-300 hover:text-white px-4 py-2 rounded-xl border border-slate-700 bg-slate-900">
+            ← Stage 2
+          </button>
+          <button onclick="completeStage3Polis()" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition text-sm">
+            Claim Relic #3 &amp; Enter the Light of Philosophy →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: THE SOCRATIC CRUCIBLE ==================== -->
+    <section id="stage-4" class="hidden space-y-6">
+      <div class="enlightenment-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-300 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">🕯️</span>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Stage 4 of 7 • Lantern of Enlightenment (MA 7.T4b.7b)</span>
+              <h2 class="font-classical text-2xl font-bold text-slate-950">The Socratic Crucible: Awakening From the Cave</h2>
+            </div>
+          </div>
+          <span class="bg-slate-900 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-full">
+            Dialogue Step <span id="socratic-step-num">1</span>/3
+          </span>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+          Amid the bitterness of the Peloponnesian War, <strong>Socrates</strong> walked the streets of Athens lighting a different kind of fire—asking probing questions to wake people up from blind rumors, anger, and crowd pressure (the <strong>Socratic Method</strong>). His student <strong>Plato</strong> compared unexamined life to prisoners chained in a dark cave mistaking shadows for reality, while Plato's student <strong>Aristotle</strong> forged tools of logic and moderation.
+        </p>
+
+        <!-- Death of Socrates Painting + Prediction Before Video -->
+        <div class="bg-slate-950 text-white rounded-2xl p-5 sm:p-6 border-2 border-amber-500/80 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Visual Inquiry • Look Before You Watch</span>
+              <h3 class="font-classical text-lg sm:text-xl font-bold text-white">Jacques-Louis David's <em>The Death of Socrates</em> (1787)</h3>
+            </div>
+            <span class="text-xs bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-1 rounded-full">Step 1: Predict → Step 2: Reveal</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-7 bg-black rounded-xl overflow-hidden border border-slate-700">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/David_-_The_Death_of_Socrates.jpg/1280px-David_-_The_Death_of_Socrates.jpg"
+                onerror="this.onerror=null;this.src='https://placehold.co/960x620/0f172a/fbbf24?text=The+Death+of+Socrates+(Jacques-Louis+David,+1787)';"
+                alt="The Death of Socrates painted by Jacques-Louis David in 1787"
+                class="w-full h-auto object-cover"
+              />
+              <div class="px-3 py-2 bg-slate-900 text-[11px] text-slate-400 flex items-center justify-between">
+                <span>Oil on canvas • Metropolitan Museum of Art</span>
+                <a href="https://commons.wikimedia.org/wiki/File:David_-_The_Death_of_Socrates.jpg" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">Wikimedia Source ↗</a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-3">
+              <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                <label for="socrates-painting-prediction" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+                  🔍 Make Your Prediction First:
+                </label>
+                <p class="text-xs text-slate-300 mb-2.5 leading-relaxed">
+                  Study the expressions, body language, lighting, and objects in this painting. <strong>What do you predict is happening in this scene, and why does the central older man look so calm while everyone else looks devastated?</strong>
+                </p>
+                <textarea id="socrates-painting-prediction" rows="4" placeholder="Write your prediction (at least 1–2 sentences) to unlock the video analysis..." class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-500"></textarea>
+                <div id="socrates-pred-err" class="hidden text-xs text-rose-400 mt-1.5">Please write a brief prediction about the painting before unlocking the video!</div>
+                <button onclick="unlockSocratesVideo()" class="mt-3 w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition shadow">
+                  Lock In Prediction &amp; Unlock Video Analysis 🎬
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="socrates-video-reveal" class="hidden pt-4 border-t border-slate-800 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider">✓ Prediction Saved! Now Watch How David Constructed the Scene:</div>
+              <a href="https://www.youtube.com/watch?v=rKhfFBbVtFg" target="_blank" rel="noopener noreferrer" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-lg transition">Watch in New Tab ↗</a>
+            </div>
+            <div class="aspect-video w-full max-w-3xl mx-auto rounded-xl overflow-hidden border border-amber-500/40 bg-black">
+              <iframe class="w-full h-full" src="https://www.youtube.com/embed/rKhfFBbVtFg?rel=0" title="The Death of Socrates: How to Read a Painting" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <p class="text-[11px] text-slate-400 text-center">
+              If the embedded player is blocked in preview mode, click <a href="https://www.youtube.com/watch?v=rKhfFBbVtFg" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline font-semibold">Watch in New Tab ↗</a>.
+            </p>
+          </div>
+        </div>
+
+        <div id="socratic-dialogue-box" class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 border-2 border-amber-500 shadow-xl space-y-4"></div>
+
+        <div class="bg-white border border-amber-300 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-classical text-lg font-bold text-slate-950">Aristotle's Logic Lantern: Spot the Flawed Reasoning</h3>
+            <span class="text-xs bg-amber-100 text-amber-900 font-bold px-2.5 py-1 rounded-lg">Deductive Logic</span>
+          </div>
+          <p class="text-sm text-slate-700 mb-4">
+            Aristotle taught that clear thinking rescues us from manipulation. Using <strong>syllogisms</strong> (connecting two premises to test if a conclusion truly follows), inspect the two arguments below and choose the logically valid one!
+          </p>
+          <div id="syllogism-container" class="space-y-3"></div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between">
+          <button onclick="goToStage(3)" class="text-sm font-semibold text-slate-800 hover:text-black px-4 py-2 rounded-xl border border-amber-400 bg-white">
+            ← Stage 3
+          </button>
+          <button onclick="completeStage4Socrates()" class="bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold px-6 py-3 rounded-xl shadow-lg transition text-sm">
+            Claim Relic #4: The Socratic Shield →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 5: GOLDEN AGE LEGACY & LIVING MYTHOLOGY ==================== -->
+    <section id="stage-5" class="hidden space-y-6">
+      <div class="enlightenment-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-300 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">🏛️</span>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Stage 5 of 7 • MA Standards 7.T4b.6 &amp; 7.T4b.7</span>
+              <h2 class="font-classical text-2xl font-bold text-slate-950">Golden Age Legacy &amp; Living Mythology</h2>
+            </div>
+          </div>
+          <span class="bg-amber-900 text-amber-100 text-xs font-bold px-3 py-1.5 rounded-full">
+            Ideas That Outlived Empires
+          </span>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+          Even when Greek city-states fought and fell, their breakthroughs in language, medicine, geometry, theater, and storytelling illuminated the world for over two millennia. Begin with Raphael's masterpiece introducing the thinkers of the Golden Age, then explore all <strong>7 required mythological expressions</strong> and the Golden Age gallery below.
+        </p>
+
+        <!-- School of Athens Painting + Video -->
+        <div class="bg-slate-950 text-white rounded-2xl p-5 sm:p-6 border-2 border-amber-500/80 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Introduction to the Golden Age of Athens</span>
+              <h3 class="font-classical text-lg sm:text-xl font-bold text-white">Raphael's <em>The School of Athens</em> (1509–1511)</h3>
+            </div>
+            <a href="https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg" target="_blank" rel="noopener noreferrer" class="text-xs text-amber-300 hover:underline">Wikimedia Source ↗</a>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Painted during the Renaissance to celebrate the Golden Age of Greece, Raphael imagined all the greatest Greek philosophers, mathematicians, and scientists gathered under one grand classical arch—with <strong>Plato</strong> (pointing up toward ideal truths) and <strong>Aristotle</strong> (gesturing outward toward observation of the physical world) walking side by side at the center.
+          </p>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
+            <div class="bg-black rounded-xl overflow-hidden border border-slate-700">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/1280px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg"
+                onerror="this.onerror=null;this.src='https://placehold.co/960x640/0f172a/fbbf24?text=The+School+of+Athens+(Raphael)';"
+                alt="The School of Athens fresco by Raphael"
+                class="w-full h-auto object-cover"
+              />
+              <div class="px-3 py-1.5 bg-slate-900 text-[11px] text-slate-400">
+                Fresco • Apostolic Palace, Vatican City
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-amber-300 uppercase tracking-wider">🎬 Video Guide: Inside the Painting</span>
+                <a href="https://youtu.be/PyhVZ89GdGw" target="_blank" rel="noopener noreferrer" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-2.5 py-1 rounded-lg transition">Watch in New Tab ↗</a>
+              </div>
+              <div class="aspect-video w-full rounded-xl overflow-hidden border border-slate-700 bg-black">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/PyhVZ89GdGw?rel=0" title="The School of Athens Explained" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+              <p class="text-[11px] text-slate-400">
+                Blocked in preview? <a href="https://youtu.be/PyhVZ89GdGw" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline">Open video directly ↗</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="myth-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        <div id="myth-quiz-box" class="bg-white border border-amber-300 rounded-2xl p-5 shadow-sm"></div>
+
+        <h3 class="font-classical text-lg font-bold text-slate-950 pt-2">Golden Age Innovators &amp; Arts Gallery (MA 7.T4b.7)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white border border-amber-200 rounded-xl p-4 shadow-xs">
+            <div class="text-xs font-bold text-amber-800 uppercase">Math, Science &amp; Medicine (7.T4b.7a)</div>
+            <ul class="text-xs sm:text-sm text-slate-700 mt-2 space-y-1.5">
+              <li><strong>Pythagoras &amp; Euclid:</strong> Geometry breakthroughs (right triangles and foundational proofs still taught in 7th/8th grade math).</li>
+              <li><strong>Archimedes:</strong> Physics of levers, pulleys, and water displacement.</li>
+              <li><strong>Hippocrates:</strong> "Father of Medicine"—taught that diseases have natural causes rather than punishments from gods, inspiring the <em>Hippocratic Oath</em>.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white border border-amber-200 rounded-xl p-4 shadow-xs">
+            <div class="text-xs font-bold text-amber-800 uppercase">Architecture &amp; Art (7.T4b.7c &amp; 7.T4b.7e)</div>
+            <ul class="text-xs sm:text-sm text-slate-700 mt-2 space-y-1.5">
+              <li><strong>The Parthenon &amp; Acropolis:</strong> Built in Athens with mathematical balance and optical illusions (curved steps and tapered columns) to look perfectly straight.</li>
+              <li><strong>Column Orders:</strong> <em>Doric</em> (simple), <em>Ionic</em> (scrolls), and <em>Corinthian</em> (ornate leaves)—seen on the U.S. Supreme Court and Capitol today.</li>
+              <li><strong>Sculpture &amp; Vase Painting:</strong> Realistic human proportions and mythological storytelling on red- and black-figure pottery.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Greek Column Order Explorer -->
+        <div class="bg-slate-950 text-white rounded-2xl p-5 border-2 border-amber-500/70 shadow-lg space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Interactive Architecture Lab • MA 7.T4b.7c</span>
+              <h4 class="font-classical text-lg font-bold text-white">Compare the Three Classical Greek Column Orders</h4>
+            </div>
+            <span class="text-xs text-slate-400">Click a column style to inspect where we still see it today</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <button onclick="selectColumnOrder('doric')" id="col-card-doric" class="bg-slate-900 border-2 border-amber-500 rounded-xl p-3 hover:bg-slate-800 transition flex flex-col items-center">
+              <svg viewBox="0 0 80 110" class="w-16 h-24 mb-2">
+                <rect x="10" y="10" width="60" height="8" fill="#fef3c7" />
+                <polygon points="14,18 66,18 58,28 22,28" fill="#e7c98b" />
+                <rect x="22" y="28" width="36" height="68" fill="#d6b376" />
+                <line x1="31" y1="28" x2="31" y2="96" stroke="#926c38" stroke-width="2" />
+                <line x1="40" y1="28" x2="40" y2="96" stroke="#926c38" stroke-width="2" />
+                <line x1="49" y1="28" x2="49" y2="96" stroke="#926c38" stroke-width="2" />
+                <rect x="12" y="96" width="56" height="8" fill="#b48a4e" />
+              </svg>
+              <span class="font-classical font-bold text-xs sm:text-sm text-amber-300">1. Doric</span>
+              <span class="text-[10px] text-slate-400">Sturdy &amp; Simple</span>
+            </button>
+
+            <button onclick="selectColumnOrder('ionic')" id="col-card-ionic" class="bg-slate-900 border border-slate-700 rounded-xl p-3 hover:bg-slate-800 transition flex flex-col items-center">
+              <svg viewBox="0 0 80 110" class="w-16 h-24 mb-2">
+                <rect x="12" y="10" width="56" height="6" fill="#fef3c7" />
+                <circle cx="18" cy="22" r="7" fill="#e7c98b" stroke="#926c38" stroke-width="2" />
+                <circle cx="62" cy="22" r="7" fill="#e7c98b" stroke="#926c38" stroke-width="2" />
+                <rect x="20" y="16" width="40" height="10" fill="#e7c98b" />
+                <rect x="24" y="26" width="32" height="66" fill="#d6b376" />
+                <line x1="32" y1="26" x2="32" y2="92" stroke="#926c38" stroke-width="1.8" />
+                <line x1="40" y1="26" x2="40" y2="92" stroke="#926c38" stroke-width="1.8" />
+                <line x1="48" y1="26" x2="48" y2="92" stroke="#926c38" stroke-width="1.8" />
+                <rect x="16" y="92" width="48" height="6" fill="#e7c98b" />
+                <rect x="12" y="98" width="56" height="6" fill="#b48a4e" />
+              </svg>
+              <span class="font-classical font-bold text-xs sm:text-sm text-white">2. Ionic</span>
+              <span class="text-[10px] text-slate-400">Graceful Scrolls</span>
+            </button>
+
+            <button onclick="selectColumnOrder('corinthian')" id="col-card-corinthian" class="bg-slate-900 border border-slate-700 rounded-xl p-3 hover:bg-slate-800 transition flex flex-col items-center">
+              <svg viewBox="0 0 80 110" class="w-16 h-24 mb-2">
+                <rect x="12" y="8" width="56" height="6" fill="#fef3c7" />
+                <polygon points="15,14 65,14 56,34 24,34" fill="#f59e0b" />
+                <path d="M22,30 Q18,20 26,18 M40,32 Q40,18 40,16 M58,30 Q62,20 54,18" stroke="#fef3c7" stroke-width="2" fill="none" />
+                <rect x="25" y="34" width="30" height="58" fill="#d6b376" />
+                <line x1="33" y1="34" x2="33" y2="92" stroke="#926c38" stroke-width="1.8" />
+                <line x1="40" y1="34" x2="40" y2="92" stroke="#926c38" stroke-width="1.8" />
+                <line x1="47" y1="34" x2="47" y2="92" stroke="#926c38" stroke-width="1.8" />
+                <rect x="16" y="92" width="48" height="6" fill="#e7c98b" />
+                <rect x="12" y="98" width="56" height="6" fill="#b48a4e" />
+              </svg>
+              <span class="font-classical font-bold text-xs sm:text-sm text-white">3. Corinthian</span>
+              <span class="text-[10px] text-slate-400">Ornate Acanthus</span>
+            </button>
+          </div>
+
+          <div id="column-order-detail" class="bg-slate-900 border border-slate-700 rounded-xl p-4 text-xs sm:text-sm text-slate-200 leading-relaxed"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white border border-amber-200 rounded-xl p-4 shadow-xs">
+            <div class="text-xs font-bold text-amber-800 uppercase">Drama &amp; Theater (7.T4b.7b)</div>
+            <ul class="text-xs sm:text-sm text-slate-700 mt-2 space-y-1.5">
+              <li><strong>Sophocles &amp; Euripides (Tragedy):</strong> Plays exploring human pride (<em>hubris</em>), fate, and moral duty.</li>
+              <li><strong>Aristophanes (Comedy):</strong> Used humor and satire to poke fun at politicians and war in open-air amphitheaters.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white border border-amber-200 rounded-xl p-4 shadow-xs">
+            <div class="text-xs font-bold text-amber-800 uppercase">Complete Alphabet &amp; Athletics (7.T4b.7d)</div>
+            <ul class="text-xs sm:text-sm text-slate-700 mt-2 space-y-1.5">
+              <li><strong>First Complete Alphabet:</strong> Adapted from Phoenician traders, the Greeks added symbols for <strong>vowels</strong> alongside consonants—making reading and writing faster for ordinary citizens.</li>
+              <li><strong>The Olympic Games:</strong> Held every 4 years at Olympia to honor Zeus; warring city-states declared an <em>Olympic Truce</em> so athletes could travel safely.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between">
+          <button onclick="goToStage(4)" class="text-sm font-semibold text-slate-800 hover:text-black px-4 py-2 rounded-xl border border-amber-400 bg-white">
+            ← Stage 4
+          </button>
+          <button onclick="completeStage5Golden()" class="bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold px-6 py-3 rounded-xl shadow-lg transition text-sm">
+            Claim Relic #5 &amp; Enter Stage 6: Alexander →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 6: ALEXANDER THE GREAT & HELLENISM ==================== -->
+    <section id="stage-6" class="hidden space-y-6">
+      <div class="shadow-card greek-border rounded-2xl p-6 space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Stage 6 of 7 • MA Standard 7.T4b.5 &amp; Leadership Inquiry</span>
+            <h2 class="font-classical text-2xl font-bold text-white">Alexander the Great &amp; The Hellenistic World (356–323 BCE)</h2>
+          </div>
+          <span class="bg-rose-950/80 text-rose-200 border border-rose-800 text-xs font-bold px-3 py-1.5 rounded-full">
+            Ambition, Empire &amp; Fragmentation
+          </span>
+        </div>
+
+        <div class="bg-slate-900/95 border-l-4 border-amber-500 rounded-r-2xl p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Guiding Historical &amp; Ethical Question</div>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            "Weakened by decades of civil war, the Greek city-states fell to a northern kingdom—Macedon. Should we judge a leader like <strong>Alexander the Great</strong> only by the size of his conquests, or must we weigh his <strong>methods, growing arrogance, and the sudden collapse of his empire</strong>?"
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2.5">Explore All 4 Chapters of Alexander &amp; Hellenism</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mb-3">
+            <button onclick="showAlexTab('philip')" id="alex-tab-philip" class="bg-amber-600 text-white text-xs font-bold py-3 px-3 rounded-xl transition text-left">
+              <div class="text-[10px] opacity-80">Chapter 1</div>
+              <div>Philip II, Aristotle &amp; Youth</div>
+            </button>
+            <button onclick="showAlexTab('conquests')" id="alex-tab-conquests" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold py-3 px-3 rounded-xl transition text-left">
+              <div class="text-[10px] text-amber-400">Chapter 2</div>
+              <div>Creation of the Empire</div>
+            </button>
+            <button onclick="showAlexTab('breakup')" id="alex-tab-breakup" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold py-3 px-3 rounded-xl transition text-left">
+              <div class="text-[10px] text-rose-400">Chapter 3</div>
+              <div>Hubris, Death &amp; Breakup</div>
+            </button>
+            <button onclick="showAlexTab('hellenism')" id="alex-tab-hellenism" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold py-3 px-3 rounded-xl transition text-left">
+              <div class="text-[10px] text-emerald-400">Chapter 4</div>
+              <div>Cultural Impact (Hellenism)</div>
+            </button>
+          </div>
+          <div id="alex-chronicle-display" class="bg-slate-900/95 border border-slate-700 rounded-2xl p-5 text-sm text-slate-200 leading-relaxed"></div>
+        </div>
+
+        <div class="bg-slate-950/90 text-white rounded-2xl p-5 border border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Curated Video &amp; Audio Investigation</span>
+              <h3 class="font-classical text-lg font-bold text-white">Go Deeper: Video Briefings &amp; Historian Podcast</h3>
+            </div>
+            <span class="text-xs bg-slate-900 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700">Watch Embedded or Open New Tab</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-amber-300">🎬 Alexander the Great: Overview</span>
+                <a href="https://youtu.be/0LsrkWDCvxg?si=pkCpAs-nQYcNaq9m" target="_blank" rel="noopener noreferrer" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-2.5 py-1 rounded-lg transition">New Tab ↗</a>
+              </div>
+              <div class="aspect-video w-full rounded-lg overflow-hidden bg-black">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/0LsrkWDCvxg?rel=0" title="Alexander the Great Video Overview" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-amber-300">🎬 TED-Ed: Alexander the Great</span>
+                <a href="https://youtu.be/bVjKL1zd-vQ?si=DKxIh39VHkdrGiFA" target="_blank" rel="noopener noreferrer" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-2.5 py-1 rounded-lg transition">New Tab ↗</a>
+              </div>
+              <div class="aspect-video w-full rounded-lg overflow-hidden bg-black">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/bVjKL1zd-vQ?rel=0" title="TED-Ed: Alexander the Great" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <a href="https://youtu.be/KVfI8g7lGT8?si=HC5iaHLSJ435Nq9Y" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-400 transition">
+              <span class="text-2xl">📽️</span>
+              <div>
+                <div class="font-bold text-sm text-amber-300">Bonus Clip: Campaigns Across Persia &amp; India</div>
+                <p class="text-xs text-slate-300 mt-1">Additional visual overview of Alexander's conquests from Macedon to the Indus River.</p>
+              </div>
+            </a>
+            <a href="https://shows.acast.com/the-ancients/episodes/alexander-the-great" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-400 transition">
+              <span class="text-2xl">🎧</span>
+              <div>
+                <div class="font-bold text-sm text-amber-300">Podcast: "The Ancients — Alexander the Great"</div>
+                <p class="text-xs text-slate-300 mt-1">Historians examine Alexander's campaigns, personality, and complex historical legacy.</p>
+              </div>
+            </a>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5">
+            <label class="block text-xs font-semibold text-amber-300 mb-1.5">Optional Field Note (Saved to your Seeker Receipt if filled):</label>
+            <input id="alex-media-note" type="text" placeholder="Write one insight or question from the reading, videos, or podcast..." class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-500" />
+          </div>
+        </div>
+
+        <div class="enlightenment-card rounded-2xl p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">🕯️ Skillful Living &amp; Leadership Simulator</div>
+          <h3 class="font-classical text-lg font-bold text-slate-950 mb-2">Weighing Methods vs. Outcomes</h3>
+          <p class="text-xs sm:text-sm text-slate-800 mb-4">
+            Inspect each turning point from Alexander's life below and decide what leadership lesson it reveals.
+          </p>
+          <div id="alex-verdict-container" class="space-y-3"></div>
+        </div>
+
+        <div id="stage6-alex-questions" class="space-y-4 pt-2 border-t border-slate-800"></div>
+
+        <div class="mt-6 flex items-center justify-between">
+          <button onclick="goToStage(5)" class="text-sm font-semibold text-slate-300 hover:text-white px-4 py-2 rounded-xl border border-slate-700 bg-slate-900">
+            ← Stage 5
+          </button>
+          <button onclick="completeStage6Alex()" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition text-sm">
+            Claim Relic #6 &amp; Enter Final Trial →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 7: TRIAL OF WISDOM & VERIFIED RECEIPT ==================== -->
+    <section id="stage-7" class="hidden space-y-6">
+      <div id="trial-form-container" class="shadow-card greek-border rounded-2xl p-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Stage 7 of 7 • Final Mastery &amp; Reflection</span>
+        <h2 class="font-classical text-2xl font-bold text-white mb-2">The Trial of Wisdom</h2>
+        <p class="text-sm sm:text-base text-slate-300 mb-6">
+          Complete the 7-question standards check across all stages (from the Bronze Age Collapse and Homer to Socrates and Alexander the Great) and write a personal reflection to seal your <strong class="text-amber-400">Option A Verified Seeker Receipt</strong>.
+        </p>
+
+        <div id="final-quiz-container" class="space-y-5 mb-8"></div>
+
+        <div class="enlightenment-card rounded-2xl p-5 sm:p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">🕯️ Carrying the Lantern Forward</div>
+          <h3 class="font-classical text-lg font-bold text-slate-950 mb-2">How Will You Live This Wisdom This Week?</h3>
+          <p class="text-xs sm:text-sm text-slate-800 mb-4 leading-relaxed">
+            Choose one principle from Ancient Greece and write <strong>2–3 complete sentences</strong> explaining how you can apply it to navigate challenges in your own 7th-grade life.
+          </p>
+
+          <label class="block text-xs font-bold text-slate-900 mb-1">1. Choose Your Guiding Principle:</label>
+          <select id="reflection-principle" class="w-full mb-4 px-3 py-2.5 rounded-xl bg-white border border-amber-400 text-slate-900 text-sm font-medium focus:outline-none focus:border-amber-600">
+            <option value="Socratic Questioning (Stepping out of the cave of rumors and crowd pressure)">Socratic Questioning — Stepping out of the cave of rumors and thinking for myself</option>
+            <option value="Odysseus's Self-Control & Foresight (Planning ahead for temptations like the Sirens)">Odysseus's Self-Control — Planning ahead for temptations and using brains over brute force</option>
+            <option value="Avoiding Achilles's Wrath & Alexander's Hubris (Managing anger and ego)">Managing Anger &amp; Pride — Learning from Achilles and Alexander not to let ego destroy relationships</option>
+            <option value="Evaluating Leadership by Methods & Outcomes (Empathy over brute force)">Leadership by Methods &amp; Outcomes — Solving problems with understanding rather than intimidation</option>
+          </select>
+
+          <label class="block text-xs font-bold text-slate-900 mb-1">2. Your Reflection (2–3 sentences):</label>
+          <textarea id="reflection-text" rows="3" placeholder="Write how you can put this ancient wisdom into action in your daily life..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-400 text-slate-900 text-sm focus:outline-none focus:border-amber-600"></textarea>
+          <div id="final-error" class="hidden text-xs text-rose-700 font-bold mt-2">
+            Please answer all 7 mastery questions and write at least 20 characters for your reflection before sealing your receipt.
+          </div>
+        </div>
+
+        <div class="mt-6 flex items-center justify-between">
+          <button onclick="goToStage(6)" class="text-sm font-semibold text-slate-300 hover:text-white px-4 py-2 rounded-xl border border-slate-700 bg-slate-900">
+            ← Stage 6
+          </button>
+          <button onclick="submitFinalTrial()" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-6 py-3.5 rounded-xl shadow-[0_0_25px_rgba(217,119,6,0.45)] transition text-sm sm:text-base">
+            Seal My Codex &amp; Generate Verified Receipt ✦
+          </button>
+        </div>
+      </div>
+
+      <!-- VERIFIED SEEKER RECEIPT -->
+      <div id="receipt-container" class="hidden space-y-4">
+        <div id="receipt-printable" class="bg-white text-slate-900 border-4 border-slate-900 rounded-2xl p-6 sm:p-8 shadow-2xl max-w-3xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-200 pb-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-widest text-amber-700">Option A • Verified Completion Record</div>
+              <h2 class="font-classical text-2xl font-extrabold text-slate-900">The Codex of Ancient Wisdom</h2>
+              <p class="text-xs text-slate-500">Realm IV: Ancient Greece (1200–300 BCE) • MA Standards 7.T4b.1–7</p>
+            </div>
+            <div class="text-right bg-slate-900 text-white px-4 py-2.5 rounded-xl">
+              <div class="text-[10px] uppercase tracking-wider text-amber-400">Verification Code</div>
+              <div id="rec-code" class="font-mono text-base font-bold tracking-wider">GRC-0000-XX</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 bg-slate-950 text-white rounded-2xl p-4 my-4 border border-amber-500/50">
+            <div id="rec-avatar-badge" class="w-16 h-16 rounded-xl border-2 border-amber-400 overflow-hidden bg-slate-900 shrink-0"></div>
+            <div class="flex-1 min-w-0">
+              <div class="text-[10px] uppercase tracking-widest text-amber-400 font-bold">Verified Ancient Seeker Archetype</div>
+              <div id="rec-archetype-line" class="font-classical text-base sm:text-lg font-bold text-white truncate">Greek Philosopher • Lantern of Truth</div>
+              <div class="text-xs text-slate-300 mt-0.5">Awarded upon completion of all 7 stages of Realm IV: Ancient Greece</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="text-[11px] text-slate-500 uppercase font-semibold">Seeker</div>
+              <div id="rec-student" class="font-bold text-slate-900 text-sm sm:text-base truncate">—</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="text-[11px] text-slate-500 uppercase font-semibold">Class Period</div>
+              <div id="rec-period" class="font-bold text-slate-900 text-sm sm:text-base">—</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+              <div class="text-[11px] text-amber-800 uppercase font-semibold">Mastery Score</div>
+              <div id="rec-score" class="font-extrabold text-amber-900 text-sm sm:text-base">—</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="text-[11px] text-slate-500 uppercase font-semibold">Light XP</div>
+              <div id="rec-xp" class="font-bold text-slate-900 text-sm sm:text-base">—</div>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Stage Completion &amp; Relics Unlocked (6/6)</h3>
+            <div id="rec-stages" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+          </div>
+
+          <div class="bg-[#faf8f5] border border-amber-300 rounded-xl p-4 mb-4">
+            <div class="text-xs font-bold text-amber-800 uppercase mb-1">Chosen Principle: <span id="rec-principle" class="text-slate-900"></span></div>
+            <p id="rec-reflection" class="text-sm text-slate-700 italic leading-relaxed"></p>
+            <p id="rec-painting-pred" class="hidden text-xs text-amber-950 bg-amber-100/80 border border-amber-300 rounded-lg px-3 py-2 mt-2"></p>
+            <p id="rec-media-note" class="hidden text-xs text-indigo-900 bg-indigo-50 border border-indigo-200 rounded-lg px-3 py-2 mt-2"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-100">
+            <span id="rec-timestamp">Completed: —</span>
+            <span>Checksum Verified • Massachusetts Grade 7 HSS</span>
+          </div>
+        </div>
+
+        <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-center gap-3 no-print">
+          <button onclick="copyReceiptToClipboard()" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-5 py-3 rounded-xl shadow-lg transition text-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            <span>Copy Verified Receipt for Google Classroom</span>
+          </button>
+
+          <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-5 py-3 rounded-xl shadow transition text-sm">
+            Print / Save as PDF
+          </button>
+
+          <button onclick="editAnswers()" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold px-4 py-3 rounded-xl transition text-sm">
+            Review Stage 7 Answers
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SLIDE-OVER WISDOM CODEX DRAWER ==================== -->
+  <div id="codex-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCodexDrawer(false)" class="fixed inset-0 bg-black/75 backdrop-blur-xs"></div>
+    <aside class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-[#0b1120] text-slate-200 shadow-2xl border-l-2 border-amber-500 p-6 overflow-y-auto flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Lantern Inventory &amp; Glossary</div>
+            <h2 class="font-classical text-xl font-bold text-white">My Wisdom Codex</h2>
+          </div>
+          <button onclick="toggleCodexDrawer(false)" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm">
+            ✕
+          </button>
+        </div>
+
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Unlocked Wisdom Relics</h3>
+        <div id="codex-relics-list" class="space-y-3 mb-6"></div>
+
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Essential Key Terms (MA 7.T4b)</h3>
+        <div class="space-y-2 text-xs text-slate-300">
+          <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+            <strong class="text-amber-300">Bronze Age Collapse &amp; Dark Age:</strong> Sudden collapse of Mycenaean palaces (~1200 BCE) followed by ~350 years where writing disappeared and oral poets kept history alive.
+          </div>
+          <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+            <strong class="text-amber-300">Polis:</strong> An independent Greek city-state (like Athens, Sparta, or Corinth) made up of a city and its surrounding countryside.
+          </div>
+          <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+            <strong class="text-amber-300">Direct Democracy:</strong> A government where citizens vote directly on laws themselves rather than electing representatives.
+          </div>
+          <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+            <strong class="text-amber-300">Socratic Method:</strong> Asking probing questions step-by-step to expose contradictions and step out of the "cave" of false assumptions.
+          </div>
+          <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+            <strong class="text-amber-300">Hellenistic Age:</strong> The era after Alexander the Great when Greek culture blended with Persian, Egyptian, and Central Asian traditions.
+          </div>
+        </div>
+      </div>
+
+      <button onclick="toggleCodexDrawer(false)" class="mt-6 w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-3 rounded-xl text-sm">
+        Return to Quest
+      </button>
+    </aside>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    const state = {
+      firstName: '',
+      lastInitial: '',
+      period: 'Period A',
+      currentStage: 0,
+      xp: 0,
+      beaconsVisited: new Set(),
+      relicsUnlocked: {
+        relic1: false,
+        relic2: false,
+        relic3: false,
+        relic4: false,
+        relic5: false,
+        relic6: false
+      },
+      stageScores: {
+        stage1: 0,
+        stage2: 0,
+        stage3: 0,
+        stage4: 0,
+        stage5: 0,
+        stage6: 0,
+        stage7: 0
+      },
+      socraticStep: 0,
+      socraticPoints: 0,
+      socratesPaintingUnlocked: false,
+      syllogismSolved: false,
+      homerSolved: false,
+      mythSolved: false,
+      mapLabelsSolved: {},
+      avatar: {
+        archetype: 'philosopher',
+        color: '#2563eb',
+        headgear: 'default',
+        emblem: 'lantern'
+      },
+      finalAnswers: {},
+      receiptText: ''
+    };
+
+    const AVATAR_ARCHETYPES = [
+      { id: 'philosopher', label: 'Greek Philosopher', realm: 'Realm IV • Athens', defaultHead: 'laurel', skin: '#e0ac69', beard: true },
+      { id: 'hoplite', label: 'Greek Hoplite', realm: 'Realm IV • Sparta', defaultHead: 'helmet', skin: '#d89b5e', beard: true },
+      { id: 'roman', label: 'Roman Legionary', realm: 'Realm V • Rome', defaultHead: 'helmet', skin: '#dba26b', beard: false },
+      { id: 'kshatriya', label: 'Kshatriya Warrior', realm: 'Realm III • India', defaultHead: 'turban', skin: '#b97a45', beard: true },
+      { id: 'brahmin', label: 'Brahmin Scholar', realm: 'Realm III • India', defaultHead: 'topknot', skin: '#c4834c', beard: false },
+      { id: 'monk', label: 'Buddhist Monk', realm: 'Realm III • Asia', defaultHead: 'none', skin: '#d1925c', beard: false },
+      { id: 'chinese', label: 'Chinese Strategist', realm: 'Realm III • China', defaultHead: 'topknot', skin: '#e2b178', beard: true },
+      { id: 'scribe', label: 'Egyptian Scribe', realm: 'Realm II • Nile', defaultHead: 'none', skin: '#b6733f', beard: false }
+    ];
+
+    const AVATAR_COLORS = [
+      { name: 'Athenian Cobalt', hex: '#2563eb' },
+      { name: 'Spartan Crimson', hex: '#be123c' },
+      { name: 'Imperial Gold', hex: '#d97706' },
+      { name: 'Saffron Robe', hex: '#ea580c' },
+      { name: 'Jade Wisdom', hex: '#059669' },
+      { name: 'Obsidian Shadow', hex: '#334155' }
+    ];
+
+    const EMBLEM_ICONS = {
+      lantern: '🕯️',
+      owl: '🦉',
+      scroll: '📜',
+      shield: '🛡️',
+      lotus: '🪷',
+      compass: '🧭'
+    };
+
+    const RELIC_INFO = [
+      {
+        id: 'relic1',
+        title: "The Navigator's Compass",
+        stageLabel: 'Stage 1: Terrain & Colonies',
+        icon: '🧭',
+        lesson: 'Obstacles like mountains can isolate us, or push us to build bridges across the sea.'
+      },
+      {
+        id: 'relic2',
+        title: "Homer's Memory Lyre",
+        stageLabel: 'Stage 2: Collapse, Dark Age & Homer',
+        icon: '🪕',
+        lesson: 'Even after collapse and darkness, story and wisdom rebuild community—while anger (Achilles) destroys and foresight (Odysseus) saves.'
+      },
+      {
+        id: 'relic3',
+        title: 'The Ostrakon Ballot',
+        stageLabel: 'Stage 3: Polis, Power & Wars',
+        icon: '🏺',
+        lesson: 'Fair communities depend on the rule of law—and crumble when pride and civil war replace cooperation.'
+      },
+      {
+        id: 'relic4',
+        title: 'The Socratic Shield',
+        stageLabel: 'Stage 4: The Socratic Crucible',
+        icon: '🕯️',
+        lesson: 'Stepping out of the cave means questioning assumptions before believing rumors or following the crowd.'
+      },
+      {
+        id: 'relic5',
+        title: 'The Golden Caduceus',
+        stageLabel: 'Stage 5: Golden Age & Mythology',
+        icon: '🏛️',
+        lesson: 'Reason, science, and art illuminate the world long after armies and empires fade.'
+      },
+      {
+        id: 'relic6',
+        title: 'The Gordian Knot',
+        stageLabel: 'Stage 6: Alexander & Hellenism',
+        icon: '⚔️',
+        lesson: 'Judge a leader by their methods, humility, and lasting stability—not just the size of their conquests.'
+      }
+    ];
+
+    const STAGES = [
+      { num: 0, label: 'Start' },
+      { num: 1, label: '1. Terrain' },
+      { num: 2, label: '2. Dark Age & Homer' },
+      { num: 3, label: '3. Polis & Wars' },
+      { num: 4, label: '4. Socrates' },
+      { num: 5, label: '5. Golden Age' },
+      { num: 6, label: '6. Alexander' },
+      { num: 7, label: '7. Trial & Receipt' }
+    ];
+
+    function initApp() {
+      loadSavedProgress();
+      renderAvatarStudio();
+      renderStepper();
+      renderMapLabelingWarmup();
+      renderStage1Questions();
+      showEraTab('bronze');
+      renderHomerQuiz();
+      showPillar('polis');
+      showGovType('monarchy');
+      renderDemocracyCompare();
+      renderStage3PolisQuestions();
+      renderSocraticDialogue();
+      renderSyllogismGame();
+      renderMythGrid();
+      renderMythQuiz();
+      selectColumnOrder('doric');
+      showAlexTab('philip');
+      renderAlexVerdicts();
+      renderStage6AlexQuestions();
+      renderFinalQuiz();
+      renderCodexDrawer();
+      if (state.currentStage > 0) {
+        goToStage(state.currentStage);
+      }
+    }
+
+    function buildAvatarSVG(cfg) {
+      const arch = AVATAR_ARCHETYPES.find(a => a.id === cfg.archetype) || AVATAR_ARCHETYPES[0];
+      const headStyle = cfg.headgear === 'default' ? arch.defaultHead : cfg.headgear;
+      const robeColor = cfg.color || '#2563eb';
+      const emblemEmoji = EMBLEM_ICONS[cfg.emblem] || '🕯️';
+
+      let headSvg = '';
+      if (headStyle === 'laurel') {
+        headSvg = `
+          <path d="M34,34 Q30,22 42,18 M66,34 Q70,22 58,18" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" />
+          <circle cx="35" cy="24" r="2" fill="#fde68a" /><circle cx="65" cy="24" r="2" fill="#fde68a" />
+        `;
+      } else if (headStyle === 'helmet') {
+        headSvg = `
+          <path d="M38,14 Q50,2 62,14 L58,20 L42,20 Z" fill="#dc2626" />
+          <path d="M32,36 Q32,16 50,16 Q68,16 68,36 L64,44 L56,44 L56,34 L44,34 L44,44 L36,44 Z" fill="#d97706" stroke="#fef3c7" stroke-width="1" />
+        `;
+      } else if (headStyle === 'turban') {
+        headSvg = `
+          <ellipse cx="50" cy="22" rx="20" ry="11" fill="#f59e0b" stroke="#fef3c7" stroke-width="1" />
+          <circle cx="50" cy="20" r="3.5" fill="#be123c" />
+        `;
+      } else if (headStyle === 'topknot') {
+        headSvg = `
+          <circle cx="50" cy="14" r="6" fill="#1e293b" />
+          <rect x="44" y="17" width="12" height="3" rx="1.5" fill="#fbbf24" />
+          <path d="M34,32 Q34,19 50,19 Q66,19 66,32" fill="#1e293b" />
+        `;
+      }
+
+      const beardSvg = arch.beard && headStyle !== 'helmet'
+        ? `<path d="M37,43 Q50,59 63,43 Q60,54 50,55 Q40,54 37,43 Z" fill="#334155" />`
+        : '';
+
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full block">
+          <defs>
+            <radialGradient id="avBg_${arch.id}" cx="50%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#334155" />
+              <stop offset="100%" stop-color="#090d16" />
+            </radialGradient>
+          </defs>
+          <rect width="100" height="100" fill="url(#avBg_${arch.id})" />
+          <path d="M18,98 Q22,64 50,64 Q78,64 82,98 Z" fill="${robeColor}" />
+          <path d="M32,66 L50,86 L68,66" fill="none" stroke="#fbbf24" stroke-width="2.5" opacity="0.85" />
+          <rect x="43" y="52" width="14" height="14" rx="4" fill="${arch.skin}" />
+          <circle cx="50" cy="38" r="16" fill="${arch.skin}" />
+          <circle cx="44" cy="36" r="2" fill="#0f172a" />
+          <circle cx="56" cy="36" r="2" fill="#0f172a" />
+          ${beardSvg}
+          ${headSvg}
+          <circle cx="77" cy="79" r="13" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5" />
+          <text x="77" y="84" text-anchor="middle" font-size="13">${emblemEmoji}</text>
+        </svg>
+      `;
+    }
+
+    function renderAvatarStudio() {
+      const grid = document.getElementById('avatar-archetype-grid');
+      if (grid) {
+        grid.innerHTML = AVATAR_ARCHETYPES.map(arch => {
+          const active = state.avatar.archetype === arch.id;
+          return `
+            <button type="button" onclick="selectAvatarArchetype('${arch.id}')" class="px-2 py-1.5 rounded-lg text-left transition border ${active ? 'bg-amber-600/30 border-amber-400 text-white' : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-600'}">
+              <div class="text-[11px] font-bold truncate">${arch.label}</div>
+              <div class="text-[9px] text-amber-300/80 truncate">${arch.realm}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const swatches = document.getElementById('avatar-color-swatches');
+      if (swatches) {
+        swatches.innerHTML = AVATAR_COLORS.map(c => {
+          const active = state.avatar.color === c.hex;
+          return `
+            <button type="button" title="${c.name}" onclick="updateAvatarPart('color', '${c.hex}')" style="background:${c.hex}" class="w-6 h-6 rounded-full border-2 transition ${active ? 'border-white scale-110 shadow' : 'border-slate-700 opacity-80 hover:opacity-100'}"></button>
+          `;
+        }).join('');
+      }
+
+      const hg = document.getElementById('avatar-headgear');
+      if (hg) hg.value = state.avatar.headgear;
+      const em = document.getElementById('avatar-emblem');
+      if (em) em.value = state.avatar.emblem;
+
+      const svgMarkup = buildAvatarSVG(state.avatar);
+      const studioPreview = document.getElementById('avatar-studio-preview');
+      if (studioPreview) studioPreview.innerHTML = svgMarkup;
+
+      const headerPreview = document.getElementById('header-avatar-preview');
+      if (headerPreview) headerPreview.innerHTML = svgMarkup;
+
+      const archObj = AVATAR_ARCHETYPES.find(a => a.id === state.avatar.archetype) || AVATAR_ARCHETYPES[0];
+      const titleEl = document.getElementById('avatar-archetype-title');
+      if (titleEl) titleEl.textContent = archObj.label;
+      const realmEl = document.getElementById('avatar-archetype-realm');
+      if (realmEl) realmEl.textContent = archObj.realm;
+
+      const headerLabel = document.getElementById('header-seeker-label');
+      if (headerLabel) {
+        headerLabel.textContent = state.firstName ? `${state.firstName} ${state.lastInitial}.` : archObj.label;
+      }
+    }
+
+    function selectAvatarArchetype(id) {
+      state.avatar.archetype = id;
+      renderAvatarStudio();
+      saveProgress();
+    }
+
+    function updateAvatarPart(key, value) {
+      state.avatar[key] = value;
+      renderAvatarStudio();
+      saveProgress();
+    }
+
+    function saveProgress() {
+      try {
+        const payload = {
+          firstName: state.firstName,
+          lastInitial: state.lastInitial,
+          period: state.period,
+          currentStage: state.currentStage,
+          xp: state.xp,
+          beaconsVisited: Array.from(state.beaconsVisited),
+          relicsUnlocked: state.relicsUnlocked,
+          stageScores: state.stageScores,
+          socraticStep: state.socraticStep,
+          socraticPoints: state.socraticPoints,
+          socratesPaintingUnlocked: state.socratesPaintingUnlocked,
+          syllogismSolved: state.syllogismSolved,
+          homerSolved: state.homerSolved,
+          mythSolved: state.mythSolved,
+          mapLabelsSolved: state.mapLabelsSolved,
+          avatar: state.avatar
+        };
+        localStorage.setItem('codex_greece_pilot_v1', JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function loadSavedProgress() {
+      try {
+        const raw = localStorage.getItem('codex_greece_pilot_v1');
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved && saved.firstName) {
+          state.firstName = saved.firstName;
+          state.lastInitial = saved.lastInitial || '';
+          state.period = saved.period || 'Period A';
+          state.currentStage = saved.currentStage || 0;
+          state.xp = saved.xp || 0;
+          state.beaconsVisited = new Set(saved.beaconsVisited || []);
+          state.relicsUnlocked = Object.assign(state.relicsUnlocked, saved.relicsUnlocked || {});
+          state.stageScores = Object.assign(state.stageScores, saved.stageScores || {});
+          state.socraticStep = saved.socraticStep || 0;
+          state.socraticPoints = saved.socraticPoints || 0;
+          state.socratesPaintingUnlocked = !!saved.socratesPaintingUnlocked;
+          state.syllogismSolved = !!saved.syllogismSolved;
+          state.homerSolved = !!saved.homerSolved;
+          state.mythSolved = !!saved.mythSolved;
+          state.mapLabelsSolved = saved.mapLabelsSolved || {};
+          if (saved.avatar) {
+            state.avatar = Object.assign(state.avatar, saved.avatar);
+          }
+
+          document.getElementById('xp-display').textContent = state.xp;
+          document.getElementById('input-first-name').value = state.firstName;
+          document.getElementById('input-last-initial').value = state.lastInitial;
+          document.getElementById('input-period').value = state.period;
+        }
+      } catch (e) {}
+    }
+
+    function startJourney(isGuest) {
+      const errEl = document.getElementById('start-error');
+      let fn = document.getElementById('input-first-name').value.trim();
+      let li = document.getElementById('input-last-initial').value.trim().toUpperCase();
+      const per = document.getElementById('input-period').value;
+
+      if (isGuest) {
+        fn = 'Guest';
+        li = 'S';
+        document.getElementById('input-first-name').value = fn;
+        document.getElementById('input-last-initial').value = li;
+      } else if (!fn || !li) {
+        if (errEl) errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (errEl) errEl.classList.add('hidden');
+      state.firstName = fn;
+      state.lastInitial = li;
+      state.period = per;
+      renderAvatarStudio();
+      saveProgress();
+      showToast(`Welcome, Seeker ${fn} ${li}. (${per})!`);
+      goToStage(1);
+    }
+
+    function goToStage(stageNum) {
+      state.currentStage = stageNum;
+      for (let i = 0; i <= 7; i++) {
+        const sec = document.getElementById(`stage-${i}`);
+        if (sec) sec.classList.toggle('hidden', i !== stageNum);
+      }
+      renderStepper();
+      saveProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderStepper() {
+      const desktop = document.getElementById('stage-stepper');
+      const mobile = document.getElementById('mobile-stepper');
+      const html = STAGES.map(s => {
+        const active = state.currentStage === s.num;
+        return `
+          <button onclick="goToStage(${s.num})" class="px-2.5 py-1 rounded-lg font-semibold text-xs whitespace-nowrap transition ${active ? 'bg-amber-600 text-white shadow' : 'text-slate-300 hover:bg-slate-800'}">
+            ${s.label}
+          </button>
+        `;
+      }).join('');
+      if (desktop) desktop.innerHTML = html;
+      if (mobile) mobile.innerHTML = html;
+    }
+
+    // -------------------- STAGE 1: MAP BEACONS & QUESTIONS --------------------
+    const BEACON_DATA = {
+      mountains: {
+        tag: 'Beacon 1 • Mountainous Isolation',
+        title: 'Mountains Divided Greece into Independent City-States',
+        body: 'Steep, rocky mountains covered nearly 80% of mainland Greece. Because overland travel was slow and difficult, Greeks never united into a single river-valley empire like Egypt. Instead, isolated valleys grew into fiercely independent city-states (<em>poleis</em>) such as Athens, Sparta, and Corinth.'
+      },
+      corinth: {
+        tag: 'Beacon 2 • Isthmus & Crossroads',
+        title: 'Corinth: Master of Two Seas',
+        body: 'Located on the narrow land bridge (<em>isthmus</em>) connecting the Peloponnese to northern Greece, Corinth grew wealthy taxing merchants who hauled cargo between the Ionian and Aegean Seas to avoid dangerous southern capes.'
+      },
+      athens: {
+        tag: 'Beacon 3 • Harbors & Maritime Trade',
+        title: 'Athens: Turning to the Sea',
+        body: 'Athens lacked rich farmland for grain, so Athenians turned to their deep harbor at Piraeus. They exported olive oil, wine, and silver—building a mighty navy and exchanging ideas with traders across the Mediterranean.'
+      },
+      sparta: {
+        tag: 'Beacon 4 • Inland Peloponnese',
+        title: 'Sparta: Landlocked & Self-Reliant',
+        body: 'Tucked inside the fertile Eurotas valley of the Peloponnese and ringed by mountains, Sparta relied on farming and conquered neighbors rather than overseas trade—shaping a closed, military society.'
+      },
+      colonies: {
+        tag: 'Beacon 5 • Mediterranean Colonies',
+        title: 'Greek Colonies Spread Language & Culture',
+        body: 'As populations outgrew limited farmland, Greek cities sent settlers across the Aegean, Black Sea, Italy, and Sicily. These colonies stayed linked by shared language, gods, and Olympic traditions—spreading Greek culture around the Mediterranean.'
+      }
+    };
+
+    function selectMapBeacon(id) {
+      const info = BEACON_DATA[id];
+      if (!info) return;
+      if (!state.beaconsVisited.has(id)) {
+        state.beaconsVisited.add(id);
+        addXP(15);
+      }
+      const badge = document.getElementById('stage1-badge');
+      if (badge) badge.textContent = `Beacons Explored: ${state.beaconsVisited.size}/5`;
+      const box = document.getElementById('beacon-content');
+      if (box) {
+        box.innerHTML = `
+          <div class="inline-block bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold px-2.5 py-1 rounded-lg mb-2">
+            ${info.tag}
+          </div>
+          <h3 class="font-classical text-xl font-bold text-white mb-2">${info.title}</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">${info.body}</p>
+        `;
+      }
+      saveProgress();
+    }
+
+    const MAP_LABEL_ITEMS = [
+      { id: 'ml1', clue: 'Sea east of mainland Greece dotted with hundreds of islands leading toward Anatolia:', answer: 'Aegean Sea', options: ['Aegean Sea', 'Black Sea', 'Red Sea'] },
+      { id: 'ml2', clue: 'Southern peninsula where Sparta and Corinth were located:', answer: 'Peloponnese', options: ['Peloponnese', 'Crete', 'Sicily'] },
+      { id: 'ml3', clue: 'Largest Greek island south of the Aegean Sea (home of early Minoans):', answer: 'Crete', options: ['Crete', 'Rhodes', 'Cyprus'] },
+      { id: 'ml4', clue: 'Region across the Aegean Sea where Greek Ionian cities bordered the Persian Empire:', answer: 'Anatolia (Asia Minor)', options: ['Anatolia (Asia Minor)', 'Italian Peninsula', 'North Africa'] }
+    ];
+
+    function renderMapLabelingWarmup() {
+      const grid = document.getElementById('map-labeling-grid');
+      if (!grid) return;
+      grid.innerHTML = MAP_LABEL_ITEMS.map(item => {
+        const chosen = state.mapLabelsSolved[item.id] || '';
+        const isRight = chosen === item.answer;
+        return `
+          <div class="bg-slate-900/90 border ${isRight ? 'border-emerald-500/70' : 'border-slate-700'} rounded-xl p-3.5 flex flex-col justify-between gap-2">
+            <p class="text-xs text-slate-200 leading-relaxed">${item.clue}</p>
+            <select onchange="checkMapLabel('${item.id}', this.value)" class="w-full px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-500">
+              <option value="">-- Select Map Feature --</option>
+              ${item.options.map(opt => `<option value="${opt}" ${chosen === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+            </select>
+            ${chosen ? `<div class="text-[11px] font-semibold ${isRight ? 'text-emerald-400' : 'text-rose-400'}">${isRight ? '✓ Matched accurately!' : '✗ Check the map above and try again.'}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      const badge = document.getElementById('map-label-badge');
+      if (badge) {
+        const count = MAP_LABEL_ITEMS.filter(i => state.mapLabelsSolved[i.id] === i.answer).length;
+        badge.textContent = `${count}/4 Matched`;
+      }
+    }
+
+    function checkMapLabel(id, val) {
+      const item = MAP_LABEL_ITEMS.find(i => i.id === id);
+      if (!item) return;
+      const prev = MAP_LABEL_ITEMS.filter(i => state.mapLabelsSolved[i.id] === i.answer).length;
+      state.mapLabelsSolved[id] = val;
+      const next = MAP_LABEL_ITEMS.filter(i => state.mapLabelsSolved[i.id] === i.answer).length;
+      if (next === 4 && prev < 4) {
+        addXP(25);
+        showToast('All 4 Eastern Mediterranean landmarks matched! (+25 XP)');
+      }
+      saveProgress();
+      renderMapLabelingWarmup();
+    }
+
+    const STAGE1_QS = [
+      {
+        id: 's1q1',
+        q: '1. Why did Ancient Greece develop into independent city-states (poleis) rather than one unified empire?',
+        opts: [
+          'Steep mountains and seas separated communities into isolated valleys and islands.',
+          'The Nile River flooded every summer and washed away roads.',
+          'A single emperor banned cities from communicating.'
+        ],
+        correct: 0
+      },
+      {
+        id: 's1q2',
+        q: '2. Because rocky terrain limited grain farming, how did coastal cities like Athens feed growing populations?',
+        opts: [
+          'By conquering deserts in Central Asia.',
+          'By trading olive oil, wine, and pottery by sea and establishing Mediterranean colonies.',
+          'By abandoning cities to live in mountain caves.'
+        ],
+        correct: 1
+      },
+      {
+        id: 's1q3',
+        q: '3. Skillful Living Link: What can we learn from how Greek sailors turned rough seas into trade routes?',
+        opts: [
+          'Give up whenever obstacles block the easiest path.',
+          'Adapt creatively to barriers and build connections instead of staying isolated.',
+          'Avoid learning anything from neighboring cultures.'
+        ],
+        correct: 1
+      }
+    ];
+
+    function renderStage1Questions() {
+      const box = document.getElementById('stage1-questions');
+      if (!box) return;
+      box.innerHTML = STAGE1_QS.map(item => `
+        <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-4">
+          <div class="font-semibold text-sm text-white mb-2.5">${item.q}</div>
+          <div class="space-y-2">
+            ${item.opts.map((opt, idx) => `
+              <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 cursor-pointer hover:text-white">
+                <input type="radio" name="${item.id}" value="${idx}" class="mt-1 accent-amber-500" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function completeStage1() {
+      let score = 0;
+      for (const item of STAGE1_QS) {
+        const chosen = document.querySelector(`input[name="${item.id}"]:checked`);
+        if (!chosen) {
+          showToast('Please answer all 3 Stage 1 challenges first!');
+          return;
+        }
+        if (Number(chosen.value) === item.correct) score++;
+      }
+      state.stageScores.stage1 = score;
+      unlockRelic('relic1', score * 20 + 25);
+      goToStage(2);
+    }
+
+    // -------------------- STAGE 2: TIMELINE & HOMER --------------------
+    const ERA_DETAILS = {
+      bronze: '<strong>1. Mycenaean Bronze Age (c. 1600–1200 BCE):</strong> Warrior-kings ruled fortified stone palaces at Mycenae, Pylos, and Athens. They used bronze weapons, traded across the Mediterranean, kept palace records in an early script called <em>Linear B</em>, and fought the legendary wars against Troy.',
+      collapse: '<strong>2. The Late Bronze Age Collapse (c. 1200–1150 BCE):</strong> Around 1200 BCE, a wave of earthquakes, droughts, trade breakdowns, and mysterious raiders ("Sea Peoples") burned Mycenaean palaces across the Eastern Mediterranean. The palace economy vanished almost overnight.',
+      darkage: '<strong>3. The Greek Dark Age (c. 1150–800 BCE):</strong> For roughly 350 years, populations shrank, stone palace building stopped, and <em>Linear B writing was completely forgotten</em>. Travelling oral bards kept memories of the heroic Bronze Age alive through spoken poetry.',
+      archaic: '<strong>4. Archaic Rebirth &amp; Homer (c. 800–500 BCE):</strong> Trade revived, city-states (<em>poleis</em>) formed, and Greeks adapted the Phoenician alphabet—adding vowels. Around 750 BCE, the blind poet <strong>Homer</strong> composed <em>The Iliad</em> and <em>The Odyssey</em>, bridging the Dark Age gap.'
+    };
+
+    function showEraTab(key) {
+      ['bronze', 'collapse', 'darkage', 'archaic'].forEach(k => {
+        const btn = document.getElementById(`era-tab-${k}`);
+        if (!btn) return;
+        btn.className = k === key
+          ? 'bg-amber-600 text-white text-xs font-bold py-3 px-3 rounded-xl transition text-left'
+          : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold py-3 px-3 rounded-xl transition text-left';
+      });
+      const box = document.getElementById('era-detail-display');
+      if (box) box.innerHTML = ERA_DETAILS[key];
+    }
+
+    function renderHomerQuiz() {
+      const box = document.getElementById('homer-quiz-box');
+      if (!box) return;
+      box.innerHTML = `
+        <div class="font-bold text-xs uppercase tracking-wider text-amber-800 mb-1">🕯️ Quick Wisdom Check: Homer's Epics</div>
+        <p class="text-xs sm:text-sm font-semibold text-slate-900 mb-2.5">
+          How does Odysseus's strategy against the Sirens in <em>The Odyssey</em> demonstrate skillful living?
+        </p>
+        <div class="space-y-2 text-xs sm:text-sm text-slate-800">
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input type="radio" name="homer_q" value="0" class="mt-1 accent-amber-600" />
+            <span>He challenged the Sirens to a sword fight to prove his pride.</span>
+          </label>
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input type="radio" name="homer_q" value="1" class="mt-1 accent-amber-600" />
+            <span>He recognized his own limits ahead of time and put safeguards in place (beeswax and ropes) instead of relying on willpower alone.</span>
+          </label>
+        </div>
+        <div id="homer-feedback" class="mt-2 text-xs font-bold"></div>
+      `;
+      box.querySelectorAll('input[name="homer_q"]').forEach(r => {
+        r.addEventListener('change', e => {
+          const fb = document.getElementById('homer-feedback');
+          if (e.target.value === '1') {
+            fb.className = 'mt-2 text-xs font-bold text-emerald-700';
+            fb.textContent = '✓ Spot on! Planning ahead for temptation is a core lesson of The Odyssey.';
+            if (!state.homerSolved) {
+              state.homerSolved = true;
+              addXP(25);
+              saveProgress();
+            }
+          } else {
+            fb.className = 'mt-2 text-xs font-bold text-rose-700';
+            fb.textContent = '✗ Not quite—Siren song could not be defeated with swords. Try the other option!';
+          }
+        });
+      });
+    }
+
+    function completeStage2Timeline() {
+      state.stageScores.stage2 = state.homerSolved ? 1 : 0;
+      unlockRelic('relic2', 45);
+      goToStage(3);
+    }
+
+    // -------------------- STAGE 3: POLIS, POWER & WARS --------------------
+    const PILLAR_DETAILS = {
+      polis: '<strong>1. The Polis (City-State):</strong> Every citizen belonged first to their <em>polis</em>—centered on a fortified hilltop (<em>acropolis</em>) and an open marketplace/meeting square (<em>agora</em>).',
+      voting: '<strong>2. Voting Rights &amp; Citizenship:</strong> In Athens, free adult men born to Athenian parents could vote directly on laws—a revolutionary leap, though women, enslaved people, and resident foreigners (<em>metics</em>) were excluded.',
+      legislative: '<strong>3. Legislative Bodies:</strong> All citizens could speak and vote in the <em>Ekklesia</em> (Assembly), while a 500-person Council chosen by lottery (<em>Boule</em>) prepared daily agendas so rich elites could not rig the system.',
+      constitution: '<strong>4. Constitution:</strong> Reformers like Solon and Cleisthenes wrote down clear rules defining how offices, courts, and assemblies worked instead of leaving power to royal whim.',
+      ruleoflaw: '<strong>5. Rule of Law:</strong> No leader—not even a famous general or wealthy politician—was above the law. Large citizen juries decided court cases by majority vote.'
+    };
+
+    function showPillar(key) {
+      const box = document.getElementById('pillar-display');
+      if (box) box.innerHTML = PILLAR_DETAILS[key];
+      document.querySelectorAll('.pillar-btn').forEach(btn => {
+        const match = btn.getAttribute('onclick').includes(`'${key}'`);
+        btn.className = match
+          ? 'pillar-btn bg-amber-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition'
+          : 'pillar-btn bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold py-2.5 px-3 rounded-xl transition';
+      });
+    }
+
+    const GOV_TYPES = {
+      monarchy: '<strong>👑 Monarchy (Rule by One King):</strong> Early Greek city-states were ruled by a hereditary king who led armies and acted as chief judge. Over time, wealthy landowning nobles challenged royal power.',
+      oligarchy: '<strong>⚔️ Oligarchy (Rule by a Wealthy or Military Few):</strong> A small council of aristocratic landowners or military elders held power—such as Sparta’s Council of Elders (<em>Gerousia</em>) and 5 Ephors.',
+      tyranny: '<strong>🔥 Tyranny (Rule by One Unlawful Seizer of Power):</strong> Popular strongmen seized control by force, often promising land and debt relief to poor farmers before becoming harsh rulers.',
+      democracy: '<strong>🏛️ Direct Democracy (Rule by the Citizens):</strong> Forged in Athens around 508 BCE under Cleisthenes, allowing free adult male citizens to debate and vote directly on every law.'
+    };
+
+    function showGovType(key) {
+      ['monarchy', 'oligarchy', 'tyranny', 'democracy'].forEach(k => {
+        const btn = document.getElementById(`gov-btn-${k}`);
+        if (!btn) return;
+        btn.className = k === key
+          ? 'bg-amber-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition'
+          : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold py-2.5 px-3 rounded-xl transition';
+      });
+      const box = document.getElementById('gov-type-display');
+      if (box) box.innerHTML = GOV_TYPES[key];
+    }
+
+    function renderDemocracyCompare() {
+      const box = document.getElementById('democracy-compare-quiz');
+      if (!box) return;
+      box.innerHTML = `
+        <p class="text-xs sm:text-sm text-slate-800">
+          What is the biggest difference between <strong>Athenian Direct Democracy</strong> and <strong>modern U.S. Representative Democracy</strong>?
+        </p>
+        <div class="space-y-2 text-xs sm:text-sm text-slate-900">
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input type="radio" name="dem_cmp" value="0" class="mt-1 accent-amber-600" />
+            <span>In Athens, eligible male citizens voted directly on every law themselves (excluding women and enslaved people), whereas modern democracies elect representatives and grant universal adult voting rights.</span>
+          </label>
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input type="radio" name="dem_cmp" value="1" class="mt-1 accent-amber-600" />
+            <span>Athens allowed every resident—including women and enslaved people—to vote in Congress.</span>
+          </label>
+        </div>
+        <div id="dem-cmp-fb" class="text-xs font-bold"></div>
+      `;
+      box.querySelectorAll('input[name="dem_cmp"]').forEach(r => {
+        r.addEventListener('change', e => {
+          const fb = document.getElementById('dem-cmp-fb');
+          if (e.target.value === '0') {
+            fb.className = 'text-xs font-bold text-emerald-700';
+            fb.textContent = '✓ Accurate! Direct vs. representative democracy and expanded citizenship are key contrasts.';
+          } else {
+            fb.className = 'text-xs font-bold text-rose-700';
+            fb.textContent = '✗ Remember: women, metics, and enslaved people could not vote in ancient Athens.';
+          }
+        });
+      });
+    }
+
+    const STAGE3_QS = [
+      {
+        id: 's3q1',
+        q: '1. How did daily life for women differ between Athens and Sparta?',
+        opts: [
+          'Spartan women could own land, exercise, and speak in public, whereas Athenian women were largely restricted to the home.',
+          'Athenian women served as generals in the navy while Spartan women voted in the Assembly.',
+          'Women had identical legal rights in both cities.'
+        ],
+        correct: 0
+      },
+      {
+        id: 's3q2',
+        q: '2. What caused the Peloponnesian War (431–404 BCE) and why was it so damaging?',
+        opts: [
+          'A Persian invasion united Athens and Sparta permanently.',
+          'Rivalry and Athenian arrogance led to a 27-year civil war with Sparta that left Greece divided and weak.',
+          'An earthquake destroyed every Greek ship in one night.'
+        ],
+        correct: 1
+      }
+    ];
+
+    function renderStage3PolisQuestions() {
+      const box = document.getElementById('stage3-polis-questions');
+      if (!box) return;
+      box.innerHTML = STAGE3_QS.map(item => `
+        <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-4">
+          <div class="font-semibold text-sm text-white mb-2">${item.q}</div>
+          <div class="space-y-1.5">
+            ${item.opts.map((opt, idx) => `
+              <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 cursor-pointer hover:text-white">
+                <input type="radio" name="${item.id}" value="${idx}" class="mt-1 accent-amber-500" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function completeStage3Polis() {
+      let score = 0;
+      for (const item of STAGE3_QS) {
+        const chosen = document.querySelector(`input[name="${item.id}"]:checked`);
+        if (!chosen) {
+          showToast('Please answer both Stage 3 questions first!');
+          return;
+        }
+        if (Number(chosen.value) === item.correct) score++;
+      }
+      state.stageScores.stage3 = score;
+      unlockRelic('relic3', score * 20 + 25);
+      goToStage(4);
+    }
+
+    // -------------------- STAGE 4: SOCRATIC CRUCIBLE --------------------
+    function unlockSocratesVideo() {
+      const pred = document.getElementById('socrates-painting-prediction').value.trim();
+      const err = document.getElementById('socrates-pred-err');
+      if (pred.length < 12) {
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      document.getElementById('socrates-video-reveal').classList.remove('hidden');
+      if (!state.socratesPaintingUnlocked) {
+        state.socratesPaintingUnlocked = true;
+        addXP(35);
+        showToast('Visual prediction locked in! Video analysis unlocked (+35 XP).');
+      }
+      saveProgress();
+    }
+
+    const SOCRATIC_STEPS = [
+      {
+        prompt: 'Socrates stops you in the Agora: "Everyone in the courtyard is spreading a rumor that your classmate cheated. Most people say, \'Everyone knows it’s true!\' How should a seeker of wisdom respond?"',
+        choices: [
+          { text: 'Repeat the rumor so you fit in with the crowd.', reply: 'Socrates smiles gently: "If a hundred prisoners in Plato’s cave agree a shadow is a lion, does their agreement make it real?" Try questioning deeper.', pts: 0 },
+          { text: 'Ask: "What direct evidence do we actually have, and could there be another explanation?"', reply: 'Socrates nods brightly: "Now you are lighting a lamp! Questioning assumptions protects both truth and friendship."', pts: 20 }
+        ]
+      },
+      {
+        prompt: 'Socrates continues: "Suppose someone insults you publicly to make you lose your temper. What harms your character more?"',
+        choices: [
+          { text: 'Letting anger hijack my self-control and saying something cruel back.', reply: 'Socrates replies: "Exactly. No one can damage your integrity unless you hand them the controls of your own mind."', pts: 20 },
+          { text: 'Getting revenge immediately so everyone fears you.', reply: 'Socrates shakes his head: "Remember Achilles in the Iliad—vengeance chained him to misery. Seek self-mastery instead."', pts: 0 }
+        ]
+      },
+      {
+        prompt: 'Final Socratic Check: "Why did I say \'The only true wisdom is knowing you know nothing\'?"',
+        choices: [
+          { text: 'Because nobody can ever learn anything true.', reply: 'Socrates laughs: "Not quite! If nothing could be learned, why would we ask questions?"', pts: 0 },
+          { text: 'Because staying humble keeps your mind open to learning, correcting mistakes, and growing wiser.', reply: 'Socrates raises his lantern: "Well spoken! Humility is the doorway out of the cave."', pts: 25 }
+        ]
+      }
+    ];
+
+    function renderSocraticDialogue() {
+      const box = document.getElementById('socratic-dialogue-box');
+      const stepNum = document.getElementById('socratic-step-num');
+      if (!box) return;
+      const idx = Math.min(state.socraticStep, SOCRATIC_STEPS.length - 1);
+      if (stepNum) stepNum.textContent = idx + 1;
+      const cur = SOCRATIC_STEPS[idx];
+
+      box.innerHTML = `
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Interactive Socratic Dialogue • Step ${idx + 1} of 3</div>
+        <p class="text-sm sm:text-base text-slate-100 leading-relaxed">${cur.prompt}</p>
+        <div class="space-y-2.5">
+          ${cur.choices.map((c, i) => `
+            <button onclick="chooseSocratic(${i})" class="w-full text-left p-3.5 rounded-xl bg-slate-800 hover:bg-amber-600/30 border border-slate-700 hover:border-amber-400 text-xs sm:text-sm text-white transition">
+              ${c.text}
+            </button>
+          `).join('')}
+        </div>
+        <div id="socratic-reply" class="hidden p-3.5 rounded-xl bg-amber-500/15 border border-amber-400 text-xs sm:text-sm text-amber-200"></div>
+      `;
+    }
+
+    function chooseSocratic(choiceIdx) {
+      const idx = Math.min(state.socraticStep, SOCRATIC_STEPS.length - 1);
+      const cur = SOCRATIC_STEPS[idx];
+      const chosen = cur.choices[choiceIdx];
+      const replyEl = document.getElementById('socratic-reply');
+      if (replyEl) {
+        replyEl.textContent = chosen.reply;
+        replyEl.classList.remove('hidden');
+      }
+      if (chosen.pts > 0) {
+        state.socraticPoints += chosen.pts;
+        addXP(chosen.pts);
+        if (state.socraticStep < SOCRATIC_STEPS.length - 1) {
+          state.socraticStep++;
+          saveProgress();
+          setTimeout(renderSocraticDialogue, 1400);
+        } else {
+          saveProgress();
+        }
+      }
+    }
+
+    function renderSyllogismGame() {
+      const box = document.getElementById('syllogism-container');
+      if (!box) return;
+      box.innerHTML = `
+        <button onclick="checkSyllogism(false)" class="w-full text-left p-3.5 rounded-xl border border-slate-300 hover:border-amber-500 bg-slate-50 text-xs sm:text-sm text-slate-800 transition">
+          <strong>Argument A:</strong> All Athenians are Greeks. Socrates is a Greek. Therefore, all Greeks are Socrates.
+        </button>
+        <button onclick="checkSyllogism(true)" class="w-full text-left p-3.5 rounded-xl border border-slate-300 hover:border-amber-500 bg-slate-50 text-xs sm:text-sm text-slate-800 transition">
+          <strong>Argument B:</strong> All human beings are mortal. Socrates is a human being. Therefore, Socrates is mortal.
+        </button>
+        <div id="syllogism-fb" class="text-xs font-bold"></div>
+      `;
+    }
+
+    function checkSyllogism(isValid) {
+      const fb = document.getElementById('syllogism-fb');
+      if (!fb) return;
+      if (isValid) {
+        fb.className = 'text-xs font-bold text-emerald-700';
+        fb.textContent = '✓ Valid Syllogism! Aristotle’s classic deductive proof.';
+        if (!state.syllogismSolved) {
+          state.syllogismSolved = true;
+          addXP(25);
+          saveProgress();
+        }
+      } else {
+        fb.className = 'text-xs font-bold text-rose-700';
+        fb.textContent = '✗ Logical fallacy! Just because Socrates is Greek does not mean every Greek is Socrates.';
+      }
+    }
+
+    function completeStage4Socrates() {
+      state.stageScores.stage4 = state.syllogismSolved ? 1 : 0;
+      unlockRelic('relic4', 45);
+      goToStage(5);
+    }
+
+    // -------------------- STAGE 5: GOLDEN AGE & MYTHOLOGY --------------------
+    const MYTH_EXPRESSIONS = [
+      { title: '1. "Achilles’ Heel"', origin: 'The Iliad', meaning: 'A single hidden weakness in an otherwise strong person or plan.' },
+      { title: '2. "Trojan Horse"', origin: 'Fall of Troy', meaning: 'A sneaky trick or hidden danger disguised as a harmless gift.' },
+      { title: '3. "Opening Pandora’s Box"', origin: 'Myth of Pandora', meaning: 'Doing something small that unleashes unexpected troubles—while leaving Hope inside.' },
+      { title: '4. "The Midas Touch"', origin: 'King Midas', meaning: 'Turning ventures into gold—or letting greed ruin what you love most.' },
+      { title: '5. "Herculean Effort"', origin: '12 Labors of Heracles', meaning: 'A task requiring extraordinary strength, grit, and perseverance.' },
+      { title: '6. "An Odyssey"', origin: 'Homer’s Odyssey', meaning: 'A long, adventurous journey filled with tests of character.' },
+      { title: '7. "Flying Too Close to the Sun"', origin: 'Icarus & Daedalus', meaning: 'Ignoring wise warnings out of overconfidence and suffering a fall.' }
+    ];
+
+    function renderMythGrid() {
+      const grid = document.getElementById('myth-grid');
+      if (!grid) return;
+      grid.innerHTML = MYTH_EXPRESSIONS.map(m => `
+        <div class="bg-white border border-amber-200 rounded-xl p-3.5 shadow-xs">
+          <div class="text-[11px] font-bold text-amber-700 uppercase">${m.origin}</div>
+          <div class="font-classical font-bold text-sm text-slate-950 mt-0.5">${m.title}</div>
+          <p class="text-xs text-slate-700 mt-1">${m.meaning}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderMythQuiz() {
+      const box = document.getElementById('myth-quiz-box');
+      if (!box) return;
+      box.innerHTML = `
+        <div class="font-bold text-xs uppercase tracking-wider text-amber-800 mb-1">Living Language Check</div>
+        <p class="text-xs sm:text-sm font-semibold text-slate-900 mb-2">
+          A student ignores their coach's advice, takes a reckless shortcut, and wipes out. Which Greek myth expression fits best?
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="checkMythAnswer(false)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-amber-100 border border-slate-300 text-xs font-semibold text-slate-900">The Midas Touch</button>
+          <button onclick="checkMythAnswer(true)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-amber-100 border border-slate-300 text-xs font-semibold text-slate-900">Flying Too Close to the Sun (Icarus)</button>
+          <button onclick="checkMythAnswer(false)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-amber-100 border border-slate-300 text-xs font-semibold text-slate-900">Trojan Horse</button>
+        </div>
+        <div id="myth-fb" class="mt-2 text-xs font-bold"></div>
+      `;
+    }
+
+    function checkMythAnswer(ok) {
+      const fb = document.getElementById('myth-fb');
+      if (!fb) return;
+      if (ok) {
+        fb.className = 'mt-2 text-xs font-bold text-emerald-700';
+        fb.textContent = '✓ Correct! Icarus ignored Daedalus’s warning not to fly too high near the sun.';
+        if (!state.mythSolved) {
+          state.mythSolved = true;
+          addXP(20);
+          saveProgress();
+        }
+      } else {
+        fb.className = 'mt-2 text-xs font-bold text-rose-700';
+        fb.textContent = '✗ Try again—think about the boy with wax wings!';
+      }
+    }
+
+    const COLUMN_DETAILS = {
+      doric: '<strong>1. Doric Order (Oldest &amp; Strongest):</strong> Plain, cushion-like capital at the top and no separate base—resting directly on the temple steps. Used on the <strong>Parthenon</strong> in Athens and still seen on banks, courthouses, and the Lincoln Memorial.',
+      ionic: '<strong>2. Ionic Order (Slender &amp; Graceful):</strong> Recognized by twin spiral scrolls (<em>volutes</em>) at the top and a ringed base. Used on the <strong>Erechtheion</strong> on the Acropolis and on the Jefferson Memorial.',
+      corinthian: '<strong>3. Corinthian Order (Most Ornate):</strong> Slender fluted shaft topped with carved <em>acanthus leaves</em> and scrolls. Became wildly popular in the Hellenistic Age and Roman Empire—and crowns the <strong>U.S. Capitol and Supreme Court</strong> today.'
+    };
+
+    function selectColumnOrder(order) {
+      ['doric', 'ionic', 'corinthian'].forEach(k => {
+        const card = document.getElementById(`col-card-${k}`);
+        if (!card) return;
+        card.className = k === order
+          ? 'bg-slate-900 border-2 border-amber-500 rounded-xl p-3 hover:bg-slate-800 transition flex flex-col items-center shadow-[0_0_15px_rgba(245,158,11,0.25)]'
+          : 'bg-slate-900 border border-slate-700 rounded-xl p-3 hover:bg-slate-800 transition flex flex-col items-center opacity-80';
+      });
+      const detail = document.getElementById('column-order-detail');
+      if (detail) detail.innerHTML = COLUMN_DETAILS[order];
+    }
+
+    function completeStage5Golden() {
+      state.stageScores.stage5 = state.mythSolved ? 1 : 0;
+      unlockRelic('relic5', 45);
+      goToStage(6);
+    }
+
+    // -------------------- STAGE 6: ALEXANDER & HELLENISM --------------------
+    const ALEX_CHAPTERS = {
+      philip: '<strong>Chapter 1 — King Philip II, Aristotle &amp; Youth:</strong> While Athens and Sparta bled each other dry in civil war, King <strong>Philip II of Macedon</strong> built a professional army armed with 18-foot pikes (<em>sarissas</em>) and united Greece by 338 BCE. He hired the philosopher <strong>Aristotle</strong> to tutor his young son <strong>Alexander</strong> in science, leadership, and Homer’s <em>Iliad</em>.',
+      conquests: '<strong>Chapter 2 — Creation of a Tricontinental Empire (334–326 BCE):</strong> Becoming king at age 20, Alexander crushed the mighty Persian Empire, liberated Egypt (founding <strong>Alexandria</strong>), and marched all the way to the Indus River in India—never losing a major pitched battle.',
+      breakup: '<strong>Chapter 3 — Hubris, Early Death &amp; Breakup (323 BCE):</strong> As his empire grew, Alexander demanded divine worship, executed loyal friends in fits of drunken rage, and pushed exhausted soldiers until they mutinied. He died in Babylon at age 32 without naming a clear heir—and his generals immediately tore the empire apart in decades of bloody civil wars.',
+      hellenism: '<strong>Chapter 4 — Cultural Impact (The Hellenistic Age):</strong> Alexander’s conquests sparked the <strong>Hellenistic Age</strong>—a vibrant blending of Greek, Persian, Egyptian, and Indian cultures. Cities like <strong>Alexandria in Egypt</strong> became world centers of libraries, astronomy, geometry, and trade.'
+    };
+
+    function showAlexTab(key) {
+      ['philip', 'conquests', 'breakup', 'hellenism'].forEach(k => {
+        const btn = document.getElementById(`alex-tab-${k}`);
+        if (!btn) return;
+        btn.className = k === key
+          ? 'bg-amber-600 text-white text-xs font-bold py-3 px-3 rounded-xl transition text-left'
+          : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold py-3 px-3 rounded-xl transition text-left';
+      });
+      const box = document.getElementById('alex-chronicle-display');
+      if (box) box.innerHTML = ALEX_CHAPTERS[key];
+    }
+
+    function renderAlexVerdicts() {
+      const box = document.getElementById('alex-verdict-container');
+      if (!box) return;
+      const cases = [
+        {
+          title: 'Case 1: The Destruction of Thebes (335 BCE)',
+          desc: 'When the Greek city of Thebes rebelled, Alexander burned the city to the ground and enslaved 30,000 survivors to terrify other cities into obedience.',
+          lesson: 'Lesson: Fear can force short-term obedience, but brutality breeds lasting resentment.'
+        },
+        {
+          title: 'Case 2: Alexandria & Cultural Exchange',
+          desc: 'Alexander founded over 20 cities that blended Greek science and theater with Egyptian and Persian traditions.',
+          lesson: 'Lesson: Ideas and cultural exchange outlast military borders by centuries.'
+        }
+      ];
+      box.innerHTML = cases.map(c => `
+        <div class="bg-white border border-amber-200 rounded-xl p-4 shadow-xs">
+          <div class="font-classical font-bold text-sm text-slate-950">${c.title}</div>
+          <p class="text-xs text-slate-700 mt-1">${c.desc}</p>
+          <div class="text-xs font-bold text-amber-800 mt-2">${c.lesson}</div>
+        </div>
+      `).join('');
+    }
+
+    const STAGE6_QS = [
+      {
+        id: 's6q1',
+        q: '1. What happened to Alexander the Great’s empire immediately after his death at age 32?',
+        opts: [
+          'It remained peaceful and united under one elected president for 500 years.',
+          'Because he left no clear heir, his rival generals fought wars and divided it into separate Hellenistic kingdoms.',
+          'Sparta conquered Babylon and restored democracy.'
+        ],
+        correct: 1
+      },
+      {
+        id: 's6q2',
+        q: '2. What does the term "Hellenistic Age" describe?',
+        opts: [
+          'The blending of Greek culture with Egyptian, Persian, and Central Asian traditions across Alexander’s former empire.',
+          'The 350-year period when Greeks forgot how to read and write.',
+          'A Spartan law banning foreign visitors.'
+        ],
+        correct: 0
+      }
+    ];
+
+    function renderStage6AlexQuestions() {
+      const box = document.getElementById('stage6-alex-questions');
+      if (!box) return;
+      box.innerHTML = STAGE6_QS.map(item => `
+        <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-4">
+          <div class="font-semibold text-sm text-white mb-2">${item.q}</div>
+          <div class="space-y-1.5">
+            ${item.opts.map((opt, idx) => `
+              <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 cursor-pointer hover:text-white">
+                <input type="radio" name="${item.id}" value="${idx}" class="mt-1 accent-amber-500" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function completeStage6Alex() {
+      let score = 0;
+      for (const item of STAGE6_QS) {
+        const chosen = document.querySelector(`input[name="${item.id}"]:checked`);
+        if (!chosen) {
+          showToast('Please answer both Stage 6 questions first!');
+          return;
+        }
+        if (Number(chosen.value) === item.correct) score++;
+      }
+      state.stageScores.stage6 = score;
+      unlockRelic('relic6', score * 20 + 25);
+      goToStage(7);
+    }
+
+    // -------------------- STAGE 7: FINAL TRIAL & VERIFIED RECEIPT --------------------
+    const FINAL_QUIZ_QS = [
+      {
+        id: 'fq1',
+        q: '1. [Geography] How did Greece’s mountainous terrain and seas influence its political development?',
+        opts: [
+          'They encouraged isolated, independent city-states (poleis) and sea trade rather than one centralized empire.',
+          'They prevented Greeks from ever building ships.',
+          'They created flat floodplains ideal for rice farming.'
+        ],
+        correct: 0
+      },
+      {
+        id: 'fq2',
+        q: '2. [Historical Context] What occurred during the Greek Dark Age (c. 1150–800 BCE)?',
+        opts: [
+          'Athens built the Parthenon and invented democracy.',
+          'Mycenaean palaces collapsed, Linear B writing was lost, and oral poets preserved memory until the alphabet arrived.',
+          'Alexander the Great conquered Egypt.'
+        ],
+        correct: 1
+      },
+      {
+        id: 'fq3',
+        q: '3. [Homer] What central contrast appears between Achilles in The Iliad and Odysseus in The Odyssey?',
+        opts: [
+          'Achilles shows the destructive cost of unchecked anger/pride, while Odysseus uses foresight and wit to overcome danger.',
+          'Achilles was a peaceful farmer and Odysseus never left Athens.',
+          'Both heroes refused to ever cooperate with anyone.'
+        ],
+        correct: 0
+      },
+      {
+        id: 'fq4',
+        q: '4. [Government] Which best describes Athenian Direct Democracy?',
+        opts: [
+          'Two hereditary kings ruled alongside military elders.',
+          'Eligible adult male citizens debated and voted directly on laws in the Assembly.',
+          'Every adult resident, including women and enslaved people, voted for senators.'
+        ],
+        correct: 1
+      },
+      {
+        id: 'fq5',
+        q: '5. [Philosophy] What is the Socratic Method?',
+        opts: [
+          'Memorizing royal decrees without asking why.',
+          'Asking probing questions step-by-step to expose false assumptions and seek truth.',
+          'Using military force to silence critics.'
+        ],
+        correct: 1
+      },
+      {
+        id: 'fq6',
+        q: '6. [Golden Age] How did Hippocrates change ancient medicine?',
+        opts: [
+          'He argued illnesses have natural causes that can be observed and treated rather than being curses from gods.',
+          'He banned doctors from keeping patient records.',
+          'He invented the Doric temple column.'
+        ],
+        correct: 0
+      },
+      {
+        id: 'fq7',
+        q: '7. [Hellenism] What was the lasting cultural legacy of Alexander the Great’s conquests?',
+        opts: [
+          'The Hellenistic Age—blending Greek language, science, and art with Egyptian, Persian, and Asian civilizations.',
+          'The permanent end of all trade in the Mediterranean.',
+          'The unification of Greece and Rome under Sparta.'
+        ],
+        correct: 0
+      }
+    ];
+
+    function renderFinalQuiz() {
+      const box = document.getElementById('final-quiz-container');
+      if (!box) return;
+      box.innerHTML = FINAL_QUIZ_QS.map(item => `
+        <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-4">
+          <div class="font-semibold text-sm text-white mb-2.5">${item.q}</div>
+          <div class="space-y-2">
+            ${item.opts.map((opt, idx) => `
+              <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 cursor-pointer hover:text-white">
+                <input type="radio" name="${item.id}" value="${idx}" class="mt-1 accent-amber-500" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function submitFinalTrial() {
+      const errEl = document.getElementById('final-error');
+      let correctCount = 0;
+
+      for (const item of FINAL_QUIZ_QS) {
+        const chosen = document.querySelector(`input[name="${item.id}"]:checked`);
+        if (!chosen) {
+          if (errEl) errEl.classList.remove('hidden');
+          showToast('Please answer all 7 mastery questions first!');
+          return;
+        }
+        const val = Number(chosen.value);
+        state.finalAnswers[item.id] = val;
+        if (val === item.correct) correctCount++;
+      }
+
+      const principle = document.getElementById('reflection-principle').value;
+      const reflection = document.getElementById('reflection-text').value.trim();
+      if (reflection.length < 20) {
+        if (errEl) errEl.classList.remove('hidden');
+        showToast('Please write 2–3 sentences for your reflection!');
+        return;
+      }
+
+      if (errEl) errEl.classList.add('hidden');
+      state.stageScores.stage7 = correctCount;
+      addXP(correctCount * 15 + 50);
+
+      const studentDisplay = state.firstName ? `${state.firstName} ${state.lastInitial}.` : 'Guest Seeker';
+      const pct = Math.round((correctCount / FINAL_QUIZ_QS.length) * 100);
+      const scoreDisplay = `${correctCount}/${FINAL_QUIZ_QS.length} (${pct}%)`;
+      const timestamp = new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+      const paintingPred = (document.getElementById('socrates-painting-prediction')?.value || '').trim();
+      const mediaNote = (document.getElementById('alex-media-note')?.value || '').trim();
+
+      const code = generateVerificationHash(studentDisplay, state.period, scoreDisplay, state.xp);
+      const archObj = AVATAR_ARCHETYPES.find(a => a.id === state.avatar.archetype) || AVATAR_ARCHETYPES[0];
+      const emblemEmoji = EMBLEM_ICONS[state.avatar.emblem] || '🕯️';
+
+      document.getElementById('rec-avatar-badge').innerHTML = buildAvatarSVG(state.avatar);
+      document.getElementById('rec-archetype-line').textContent = `${archObj.label} (${archObj.realm}) • ${emblemEmoji}`;
+      document.getElementById('rec-student').textContent = studentDisplay;
+      document.getElementById('rec-period').textContent = state.period;
+      document.getElementById('rec-score').textContent = scoreDisplay;
+      document.getElementById('rec-xp').textContent = `${state.xp} XP`;
+      document.getElementById('rec-code').textContent = code;
+      document.getElementById('rec-principle').textContent = principle;
+      document.getElementById('rec-reflection').textContent = `"${reflection}"`;
+      document.getElementById('rec-timestamp').textContent = `Completed: ${timestamp}`;
+
+      const recPredEl = document.getElementById('rec-painting-pred');
+      if (paintingPred) {
+        recPredEl.textContent = `Death of Socrates Visual Prediction: "${paintingPred}"`;
+        recPredEl.classList.remove('hidden');
+      } else {
+        recPredEl.classList.add('hidden');
+      }
+
+      const recMediaEl = document.getElementById('rec-media-note');
+      if (mediaNote) {
+        recMediaEl.textContent = `Alexander Multimedia Field Note: "${mediaNote}"`;
+        recMediaEl.classList.remove('hidden');
+      } else {
+        recMediaEl.classList.add('hidden');
+      }
+
+      const stagesEl = document.getElementById('rec-stages');
+      if (stagesEl) {
+        stagesEl.innerHTML = RELIC_INFO.map(r => {
+          const unlocked = !!state.relicsUnlocked[r.id];
+          return `
+            <div class="flex items-center justify-between px-3 py-2 rounded-lg border ${unlocked ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-slate-50 border-slate-200 text-slate-500'}">
+              <span class="font-semibold">${r.icon} ${r.title}</span>
+              <span class="font-bold">${unlocked ? '✓ Unlocked' : 'Pending'}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      state.receiptText = [
+        `THE CODEX OF ANCIENT WISDOM — VERIFIED SEEKER RECEIPT`,
+        `Seeker: ${studentDisplay} | ${state.period} | Archetype: ${archObj.label}`,
+        `Mastery Score: ${scoreDisplay} | Light XP: ${state.xp} XP`,
+        `Verification Code: ${code}`,
+        `Chosen Wisdom Principle: ${principle}`,
+        `Reflection: "${reflection}"`,
+        paintingPred ? `Death of Socrates Prediction: "${paintingPred}"` : '',
+        mediaNote ? `Alexander Field Note: "${mediaNote}"` : '',
+        `Completed: ${timestamp}`
+      ].filter(Boolean).join('\n');
+
+      document.getElementById('trial-form-container').classList.add('hidden');
+      document.getElementById('receipt-container').classList.remove('hidden');
+      saveProgress();
+      showToast('Codex Sealed! Your Verified Seeker Receipt is ready.');
+    }
+
+    function generateVerificationHash(student, period, score, xp) {
+      const base = `${student}|${period}|${score}|${xp}|CODEX-GRC`;
+      let hash = 0;
+      for (let i = 0; i < base.length; i++) {
+        hash = ((hash << 5) - hash) + base.charCodeAt(i);
+        hash |= 0;
+      }
+      const hex = Math.abs(hash).toString(16).toUpperCase().padStart(6, '0').slice(0, 6);
+      return `GRC-${hex}-${xp}`;
+    }
+
+    function copyReceiptToClipboard() {
+      const text = state.receiptText || 'Verified Seeker Receipt';
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Receipt copied! Paste it into your Google Classroom turn-in.');
+      } catch (e) {
+        showToast('Select the receipt box and press Ctrl+C / Cmd+C to copy.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function editAnswers() {
+      document.getElementById('receipt-container').classList.add('hidden');
+      document.getElementById('trial-form-container').classList.remove('hidden');
+    }
+
+    function addXP(points) {
+      state.xp += points;
+      const el = document.getElementById('xp-display');
+      if (el) el.textContent = state.xp;
+    }
+
+    function unlockRelic(relicId, bonusXP) {
+      if (!state.relicsUnlocked[relicId]) {
+        state.relicsUnlocked[relicId] = true;
+        addXP(bonusXP);
+        const item = RELIC_INFO.find(r => r.id === relicId);
+        showToast(`Unlocked ${item.icon} ${item.title}! (+${bonusXP} XP)`);
+      }
+      renderCodexDrawer();
+      saveProgress();
+    }
+
+    function renderCodexDrawer() {
+      const count = Object.values(state.relicsUnlocked).filter(Boolean).length;
+      const badge = document.getElementById('relic-count-badge');
+      if (badge) badge.textContent = `${count}/6`;
+
+      const list = document.getElementById('codex-relics-list');
+      if (!list) return;
+      list.innerHTML = RELIC_INFO.map(r => {
+        const unlocked = !!state.relicsUnlocked[r.id];
+        return `
+          <div class="p-3.5 rounded-xl border ${unlocked ? 'bg-amber-500/15 border-amber-400 text-white' : 'bg-slate-900/60 border-slate-800 text-slate-500'}">
+            <div class="flex items-center justify-between">
+              <span class="font-classical font-bold text-sm">${r.icon} ${r.title}</span>
+              <span class="text-[11px] font-bold uppercase ${unlocked ? 'text-amber-300' : 'text-slate-600'}">${unlocked ? 'Lit' : 'Locked'}</span>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${r.stageLabel}</div>
+            <p class="text-xs mt-1.5 ${unlocked ? 'text-slate-200' : 'text-slate-600'}">${unlocked ? r.lesson : 'Complete this stage to ignite this wisdom lantern.'}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCodexDrawer(open) {
+      const drawer = document.getElementById('codex-drawer');
+      if (!drawer) return;
+      drawer.classList.toggle('hidden', !open);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-message');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3400);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
