@@ -112,9 +112,10 @@
       <nav id="stage-stepper" class="hidden xl:flex items-center gap-1 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800"></nav>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="goToStage(0)" title="Click to customize your Ancient Seeker Avatar" class="hidden sm:flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-amber-500/40 px-2.5 py-1 rounded-xl transition">
+        <button onclick="openSeekerBadgeModal()" title="Click to update your Seeker Name, Class Period, or Avatar" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-amber-500/50 px-2.5 py-1 rounded-xl transition">
           <span id="header-avatar-preview" class="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center bg-slate-950 border border-amber-400/60"></span>
-          <span id="header-seeker-label" class="text-xs font-semibold text-amber-200 max-w-[110px] truncate">Seeker</span>
+          <span id="header-seeker-label" class="text-xs font-semibold text-amber-200 max-w-[125px] truncate">Set Seeker Name</span>
+          <span class="text-[10px] text-amber-400">✎</span>
         </button>
 
         <div class="bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl flex items-center gap-2">
@@ -126,7 +127,7 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
           </svg>
-          <span>My Wisdom Codex</span>
+          <span class="hidden sm:inline">My Wisdom Codex</span>
           <span id="relic-count-badge" class="bg-slate-950 text-amber-300 text-xs font-bold px-2 py-0.5 rounded-full">0/6</span>
         </button>
       </div>
@@ -135,11 +136,42 @@
     <div id="mobile-stepper" class="xl:hidden flex items-center justify-between px-4 py-2 bg-slate-900/95 border-t border-slate-800 text-xs overflow-x-auto gap-1.5"></div>
   </header>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
-    <div class="bg-slate-950 text-white border-l-4 border-amber-400 px-4 py-3 rounded-xl shadow-[0_0_25px_rgba(245,158,11,0.35)] flex items-center gap-3 max-w-sm">
-      <span class="text-amber-400 text-lg">🕯️</span>
-      <p id="toast-message" class="text-sm font-medium"></p>
+  <!-- QUICK SEEKER NAME & AVATAR MODAL (ACCESSIBLE FROM ANY STAGE) -->
+  <div id="seeker-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeSeekerBadgeModal()" class="fixed inset-0 bg-black/75 backdrop-blur-xs"></div>
+    <div class="relative bg-slate-950 border-2 border-amber-500 rounded-2xl p-6 max-w-md w-full text-white shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <div class="text-[10px] uppercase tracking-widest text-amber-400 font-bold">Seeker Identity Badge</div>
+          <h3 class="font-classical text-lg font-bold text-white">Update Name &amp; Class Period</h3>
+        </div>
+        <button onclick="closeSeekerBadgeModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">First Name</label>
+          <input id="modal-first-name" type="text" maxlength="20" placeholder="e.g., Maya" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Last Initial</label>
+          <input id="modal-last-initial" type="text" maxlength="2" placeholder="e.g., R" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm uppercase focus:outline-none focus:border-amber-500" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1">Class Period</label>
+        <select id="modal-period" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-500">
+          <option value="Period A">Period A</option>
+          <option value="Period B">Period B</option>
+          <option value="Period C">Period C</option>
+          <option value="Period D">Period D</option>
+          <option value="Period E">Period E</option>
+          <option value="Period F">Period F</option>
+        </select>
+      </div>
+      <div class="flex items-center justify-between pt-2 gap-2">
+        <button onclick="closeSeekerBadgeModal(); goToStage(0);" class="text-xs text-amber-300 hover:underline font-semibold">Customize Avatar on Start Page →</button>
+        <button onclick="saveModalSeekerIdentity()" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-4 py-2 rounded-xl text-xs transition">Save Identity</button>
+      </div>
     </div>
   </div>
 
@@ -784,31 +816,31 @@
               <li><strong class="text-white">Daily Life &amp; Education:</strong> Boys entered harsh military barracks (the <em>Agoge</em>) at age 7; obedience and endurance came above all else.</li>
               <li><strong class="text-white">Status of Women:</strong> Received athletic training, could own and inherit land, and spoke freely in public—far more legal independence than Athenian women.</li>
               <li><strong class="text-white">Enslaved People (Helots):</strong> Conquered neighbors forced to farm Spartan land; outnumbered Spartans ~7 to 1, trapping Sparta in constant fear of rebellion.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="bg-slate-950/90 border border-rose-900/60 rounded-2xl p-5 mb-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400">TED-Ed Investigation • Inside Sparta</span>
-              <h4 class="font-classical text-base sm:text-lg font-bold text-white">This Is Sparta: Fierce Warriors of the Ancient World</h4>
-            </div>
-            <a href="https://youtu.be/M7V1a1I5BL0?si=FoB4FjC4u4ccSSo0" target="_blank" rel="noopener noreferrer" class="bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">Watch in New Tab ↗</a>
-          </div>
-          <div class="aspect-video w-full max-w-3xl mx-auto rounded-xl overflow-hidden border border-slate-800 bg-black relative">
-            <iframe class="w-full h-full" src="https://www.youtube.com/embed/M7V1a1I5BL0?rel=0" title="TED-Ed: This is Sparta" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-          <p class="text-[11px] text-slate-400 mt-2 text-center">
-            If the embedded player shows an error inside this preview window or on a school filter, click <a href="https://youtu.be/M7V1a1I5BL0?si=FoB4FjC4u4ccSSo0" target="_blank" rel="noopener noreferrer" class="text-rose-300 underline font-semibold">Watch in New Tab ↗</a>.
-          </p>
-        </div>
-
-        <div class="enlightenment-card rounded-2xl p-5 mb-6">
-          <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">🕯️ MA Supporting Question Investigation</div>
-          <h4 class="font-classical text-base sm:text-lg font-bold text-slate-950 mb-3">
+        <div class="enlightenment-card rounded-2xl p-5 mb-6 space-y-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-800">🕯️ MA Supporting Question &amp; TED-Ed Investigation</div>
+          <h4 class="font-classical text-base sm:text-lg font-bold text-slate-950">
             "How does the democracy of Athens compare to the democracies of today?"
           </h4>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-slate-950 text-white rounded-xl p-3 space-y-2 border border-slate-800">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-sky-300">🎬 TED-Ed: What Did Democracy Really Mean in Athens?</span>
+                <a href="https://www.youtube.com/watch?v=0fivQUlC7-8" target="_blank" rel="noopener noreferrer" class="bg-sky-700 hover:bg-sky-600 text-white font-bold px-2.5 py-1 rounded-lg transition">New Tab ↗</a>
+              </div>
+              <div class="aspect-video w-full rounded-lg overflow-hidden bg-black">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/0fivQUlC7-8?rel=0" title="TED-Ed: What did democracy really mean in Athens?" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+            </div>
+            <div class="bg-slate-950 text-white rounded-xl p-3 space-y-2 border border-slate-800">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-amber-300">🎬 TED-Ed: A Day in the Life of an Ancient Athenian</span>
+                <a href="https://www.youtube.com/watch?v=ar8S6virCwM" target="_blank" rel="noopener noreferrer" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-2.5 py-1 rounded-lg transition">New Tab ↗</a>
+              </div>
+              <div class="aspect-video w-full rounded-lg overflow-hidden bg-black">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/ar8S6virCwM?rel=0" title="TED-Ed: A day in the life of an ancient Athenian" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
           <div id="democracy-compare-quiz" class="space-y-3"></div>
         </div>
 
@@ -860,72 +892,103 @@
         </div>
 
         <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
-          Amid the bitterness of the Peloponnesian War, <strong>Socrates</strong> walked the streets of Athens lighting a different kind of fire—asking probing questions to wake people up from blind rumors, anger, and crowd pressure (the <strong>Socratic Method</strong>). His student <strong>Plato</strong> compared unexamined life to prisoners chained in a dark cave mistaking shadows for reality, while Plato's student <strong>Aristotle</strong> forged tools of logic and moderation.
+          In 480 BCE, Athens had been burned to the ground during the Persian Wars—yet when Athenians rebuilt their city, the Classical Golden Age (<strong>479–323 BCE</strong>) ignited a search for wisdom known as <strong>philosophy</strong> (Greek for <em>"love of wisdom"</em>). Explore the <strong>Big Three Greek Philosophers</strong>—<strong>Socrates</strong>, <strong>Plato</strong>, and <strong>Aristotle</strong>—through their biographies, primary-source quotes, and logical reasoning tools.
         </p>
 
-        <div class="bg-slate-950 text-white rounded-2xl p-5 sm:p-6 border-2 border-amber-500/80 shadow-xl space-y-4">
+        <!-- THREE GREEK PHILOSOPHERS STATION EXPLORER (SOCRATES STREET, PLATO PLAZA, ARISTOTLE AVENUE) -->
+        <div class="bg-slate-950 text-white rounded-2xl p-5 sm:p-6 border-2 border-amber-500 shadow-xl space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Visual Inquiry • Look Before You Watch</span>
-              <h3 class="font-classical text-lg sm:text-xl font-bold text-white">Jacques-Louis David's <em>The Death of Socrates</em> (1787)</h3>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Three Greek Philosophers • Interactive Gallery Walk</span>
+              <h3 class="font-classical text-lg sm:text-xl font-bold text-white">Socrates Street • Plato Plaza • Aristotle Avenue</h3>
             </div>
-            <span class="text-xs bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-1 rounded-full">Step 1: Predict → Step 2: Reveal</span>
+            <span class="text-xs bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-1 rounded-full">Click Each Philosopher Station</span>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            <div class="lg:col-span-7 bg-black rounded-xl overflow-hidden border border-slate-700">
-              <img
-                src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/David_-_The_Death_of_Socrates.jpg/960px-David_-_The_Death_of_Socrates.jpg"
-                onerror="this.onerror=null;this.src='https://placehold.co/960x620/0f172a/fbbf24?text=The+Death+of+Socrates+(Jacques-Louis+David,+1787)';"
-                alt="The Death of Socrates painted by Jacques-Louis David in 1787"
-                class="w-full h-auto object-cover"
-              />
-              <div class="px-3 py-2 bg-slate-900 text-[11px] text-slate-400 flex items-center justify-between">
-                <span>Oil on canvas • Metropolitan Museum of Art</span>
-                <a href="https://commons.wikimedia.org/wiki/File:David_-_The_Death_of_Socrates.jpg" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">Wikimedia Source ↗</a>
-              </div>
-            </div>
-
-            <div class="lg:col-span-5 space-y-3">
-              <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
-                <label for="socrates-painting-prediction" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
-                  🔍 Make Your Prediction First:
-                </label>
-                <p class="text-xs text-slate-300 mb-2.5 leading-relaxed">
-                  Study the expressions, body language, lighting, and objects in this painting. <strong>What do you predict is happening in this scene, and why does the central older man look so calm while everyone else looks devastated?</strong>
-                </p>
-                <textarea id="socrates-painting-prediction" rows="4" placeholder="Write your prediction (at least 1–2 sentences) to unlock the video analysis..." class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-500"></textarea>
-                <div id="socrates-pred-err" class="hidden text-xs text-rose-400 mt-1.5">Please write a brief prediction about the painting before unlocking the video!</div>
-                <button onclick="unlockSocratesVideo()" class="mt-3 w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition shadow">
-                  Lock In Prediction &amp; Unlock Video Analysis 🎬
-                </button>
-              </div>
-            </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button onclick="showPhilosopherStation('socrates')" id="phil-tab-socrates" class="bg-amber-600 text-white text-xs sm:text-sm font-bold py-3 px-3 rounded-xl transition text-center">
+              <div>🏛️ Socrates Street</div>
+              <div class="text-[10px] opacity-85 font-normal">470–399 BCE • The Questioner</div>
+            </button>
+            <button onclick="showPhilosopherStation('plato')" id="phil-tab-plato" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs sm:text-sm font-bold py-3 px-3 rounded-xl transition text-center">
+              <div>📜 Plato Plaza</div>
+              <div class="text-[10px] text-amber-400 font-normal">428–348 BCE • The Academy</div>
+            </button>
+            <button onclick="showPhilosopherStation('aristotle')" id="phil-tab-aristotle" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs sm:text-sm font-bold py-3 px-3 rounded-xl transition text-center">
+              <div>🧭 Aristotle Avenue</div>
+              <div class="text-[10px] text-sky-400 font-normal">384–322 BCE • Logic &amp; Lyceum</div>
+            </button>
           </div>
 
-          <div id="socrates-video-reveal" class="hidden pt-4 border-t border-slate-800 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider">✓ Prediction Saved! Now Watch How David Constructed the Scene:</div>
-              <a href="https://www.youtube.com/watch?v=rKhfFBbVtFg" target="_blank" rel="noopener noreferrer" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-lg transition">Watch in New Tab ↗</a>
-            </div>
-            <div class="aspect-video w-full max-w-3xl mx-auto rounded-xl overflow-hidden border border-amber-500/40 bg-black">
-              <iframe class="w-full h-full" src="https://www.youtube.com/embed/rKhfFBbVtFg?rel=0" title="The Death of Socrates: How to Read a Painting" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            </div>
-            <p class="text-[11px] text-slate-400 text-center">
-              If the embedded player is blocked in preview mode, click <a href="https://www.youtube.com/watch?v=rKhfFBbVtFg" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline font-semibold">Watch in New Tab ↗</a>.
-            </p>
+          <div id="philosopher-station-display" class="bg-slate-900/95 border border-slate-700 rounded-2xl p-5 space-y-4"></div>
+
+          <div class="bg-slate-900 border border-amber-500/40 rounded-xl p-4 space-y-2">
+            <label for="philosopher-quote-reflection" class="block text-xs font-bold uppercase tracking-wider text-amber-300">
+              💬 Quote Station Check: Which quote from Socrates, Plato, or Aristotle resonated with you most, and what does it mean in your own words?
+            </label>
+            <input id="philosopher-quote-reflection" type="text" placeholder="e.g., Aristotle's 'Well begun is half done' reminds me that starting an assignment carefully makes finishing much easier..." class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-500" />
           </div>
         </div>
 
         <div id="socratic-dialogue-box" class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 border-2 border-amber-500 shadow-xl space-y-4"></div>
 
-        <div class="bg-white border border-amber-300 rounded-2xl p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="font-classical text-lg font-bold text-slate-950">Aristotle's Logic Lantern: Spot the Flawed Reasoning</h3>
-            <span class="text-xs bg-amber-100 text-amber-900 font-bold px-2.5 py-1 rounded-lg">Deductive Logic</span>
+        <!-- CRASH COURSE & TED-ED PHILOSOPHY VIDEO HUB -->
+        <div class="bg-slate-950 text-white rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Media Investigation • Plato, Aristotle &amp; How to Argue</span>
+              <h3 class="font-classical text-lg font-bold text-white">Go Deeper: Crash Course Philosophy &amp; TED-Ed Briefings</h3>
+            </div>
+            <span class="text-xs text-slate-400">Watch Embedded or Open in New Tab</span>
           </div>
-          <p class="text-sm text-slate-700 mb-4">
-            Aristotle taught that clear thinking rescues us from manipulation. Using <strong>syllogisms</strong> (connecting two premises to test if a conclusion truly follows), inspect the two arguments below and choose the logically valid one!
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-amber-300">🎬 Crash Course: Plato &amp; Aristotle (#3)</span>
+                <a href="https://www.youtube.com/watch?v=rh0fxJkvL44" target="_blank" rel="noopener noreferrer" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-2.5 py-1 rounded-lg transition">New Tab ↗</a>
+              </div>
+              <div class="aspect-video w-full rounded-lg overflow-hidden bg-black">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/rh0fxJkvL44?rel=0" title="Plato and Aristotle: Crash Course History of Science #3" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-sky-300">🎬 Crash Course: How to Argue (#2)</span>
+                <a href="https://www.youtube.com/watch?v=NKEhdsnKKHs" target="_blank" rel="noopener noreferrer" class="bg-sky-700 hover:bg-sky-600 text-white font-bold px-2.5 py-1 rounded-lg transition">New Tab ↗</a>
+              </div>
+              <div class="aspect-video w-full rounded-lg overflow-hidden bg-black">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/NKEhdsnKKHs?rel=0" title="How to Argue - Philosophical Reasoning: Crash Course Philosophy #2" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <a href="https://www.youtube.com/watch?v=jLesc5lITvo" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-400 transition">
+              <span class="text-2xl">🏛️</span>
+              <div>
+                <div class="font-bold text-sm text-amber-300">TED-Ed: Plato's Best (and Worst) Ideas</div>
+                <p class="text-xs text-slate-300 mt-1">Explore Plato's Academy, The Republic, and his vision of Philosopher Kings.</p>
+              </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=LUQd8AKgSdc" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-400 transition">
+              <span class="text-2xl">🕯️</span>
+              <div>
+                <div class="font-bold text-sm text-amber-300">TED-Ed: Plato's Allegory of the Cave</div>
+                <p class="text-xs text-slate-300 mt-1">See how Plato compared mistaking shadows for reality to stepping into the light of knowledge.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-white border border-amber-300 rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-classical text-lg font-bold text-slate-950">Aristotle's Logic Lantern: Deductive Syllogisms</h3>
+            <span class="text-xs bg-amber-100 text-amber-900 font-bold px-2.5 py-1 rounded-lg">Two Premises → Valid Conclusion</span>
+          </div>
+          <p class="text-sm text-slate-700">
+            Aristotle taught that a <strong>syllogism</strong> draws a logical conclusion from two assumed premises (for example: <em>"All humans are mortal. Socrates is a human. Therefore, Socrates is mortal."</em>). First spot the valid argument below, then test your own syllogism!
           </p>
           <div id="syllogism-container" class="space-y-3"></div>
         </div>
@@ -1382,6 +1445,7 @@
           <div class="bg-[#faf8f5] border border-amber-300 rounded-xl p-4 mb-4">
             <div class="text-xs font-bold text-amber-800 uppercase mb-1">Chosen Principle: <span id="rec-principle" class="text-slate-900"></span></div>
             <p id="rec-reflection" class="text-sm text-slate-700 italic leading-relaxed"></p>
+            <p id="rec-quote-note" class="hidden text-xs text-emerald-950 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 mt-2"></p>
             <p id="rec-painting-pred" class="hidden text-xs text-amber-950 bg-amber-100/80 border border-amber-300 rounded-lg px-3 py-2 mt-2"></p>
             <p id="rec-media-note" class="hidden text-xs text-indigo-900 bg-indigo-50 border border-indigo-200 rounded-lg px-3 py-2 mt-2"></p>
           </div>
@@ -1819,6 +1883,7 @@
       showGovType('monarchy');
       renderDemocracyCompare();
       renderStage3PolisQuestions();
+      showPhilosopherStation('socrates');
       renderSocraticDialogue();
       renderSyllogismGame();
       renderMythGrid();
@@ -1936,8 +2001,46 @@
 
       const headerLabel = document.getElementById('header-seeker-label');
       if (headerLabel) {
-        headerLabel.textContent = state.firstName ? `${state.firstName} ${state.lastInitial}.` : archObj.label;
+        headerLabel.textContent = state.firstName ? `${state.firstName} ${state.lastInitial}. (${state.period.replace('Period ', 'P.')})` : 'Set Seeker Name';
       }
+    }
+
+    function openSeekerBadgeModal() {
+      const modal = document.getElementById('seeker-modal');
+      if (!modal) return;
+      document.getElementById('modal-first-name').value = state.firstName || '';
+      document.getElementById('modal-last-initial').value = state.lastInitial || '';
+      document.getElementById('modal-period').value = state.period || 'Period A';
+      modal.classList.remove('hidden');
+    }
+
+    function closeSeekerBadgeModal() {
+      const modal = document.getElementById('seeker-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function saveModalSeekerIdentity() {
+      const fn = document.getElementById('modal-first-name').value.trim();
+      const li = document.getElementById('modal-last-initial').value.trim().toUpperCase();
+      const per = document.getElementById('modal-period').value;
+      if (!fn || !li) {
+        showToast('Please enter both a First Name and Last Initial!');
+        return;
+      }
+      state.firstName = fn;
+      state.lastInitial = li;
+      state.period = per;
+      const startFn = document.getElementById('input-first-name');
+      const startLi = document.getElementById('input-last-initial');
+      const startPer = document.getElementById('input-period');
+      if (startFn) startFn.value = fn;
+      if (startLi) startLi.value = li;
+      if (startPer) startPer.value = per;
+      renderAvatarStudio();
+      saveProgress();
+      closeSeekerBadgeModal();
+      showToast(`Seeker Badge updated: ${fn} ${li}. (${per})`);
+    }
     }
 
     function selectAvatarArchetype(id) {
@@ -2202,81 +2305,82 @@
         if (!btn) return;
         btn.className = k === key
           ? 'bg-amber-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition'
-          : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold py-2.5 px-3 rounded-xl transition';
-      });
-      const box = document.getElementById('gov-type-display');
-      if (box) box.innerHTML = GOV_TYPES[key];
-    }
+    // -------------------- STAGE 4: PHILOSOPHER STATIONS, SOCRATES & ARISTOTLE --------------------
+    const PHILOSOPHER_STATIONS = {
+      socrates: {
+        name: 'Socrates (c. 470–399 BCE) • "The Unexamined Life Is Not Worth Living"',
+        bio: [
+          'Born poor near Athens, Socrates served in the Athenian military and the Council of 500, yet never took money for teaching and left behind no writings of his own.',
+          'He pioneered the <strong>Socratic Method</strong>—asking probing questions step-by-step (such as "What is courage?" or "What is justice?") to push people to examine their assumptions.',
+          'At age 70, powerful Athenian leaders put him on trial for "corrupting the young and not following the city’s gods." Refusing to give up questioning, he drank hemlock poison—inspiring his students to carry his method forward.'
+        ],
+        quotes: [
+          '“The unexamined life is not worth living.”',
+          '“There is only one good, knowledge, and one evil, ignorance.”',
+          '“I know nothing except the fact of my ignorance.”',
+          '“Having the fewest wants, I am nearest to the gods.”',
+          '“I am not an Athenian or a Greek, but a citizen of the world.”'
+        ]
+      },
+      plato: {
+        name: 'Plato (c. 428–348 BCE) • Founder of The Academy & Author of The Republic',
+        bio: [
+          'Socrates’s most famous student, Plato turned away from politics after witnessing Athens execute his teacher. He founded <strong>The Academy</strong> in Athens—one of the world’s earliest models for a university—teaching mathematics, science, and philosophy.',
+          'Plato wrote dramatic conversations called <strong>Dialogues</strong> (including the <em>Allegory of the Cave</em>) where Socrates debates justice, truth, and human nature.',
+          'In <strong>The Republic</strong>, Plato imagined an ideal city-state organized around three responsibilities: wise <em>Philosopher-Kings</em> to govern, <em>Guardians</em> to defend and keep order, and <em>Producers</em> to provide food and goods.'
+        ],
+        quotes: [
+          '“The beginning is the most important part of the work.”',
+          '“False words are not only evil in themselves, but they infect the soul with evil.”',
+          '“Bodily exercise, when compulsory, does no harm to the body; but knowledge which is acquired under compulsion obtains no hold on the mind.”',
+          '“The direction in which education starts a man will determine his future life.”'
+        ]
+      },
+      aristotle: {
+        name: 'Aristotle (384–322 BCE) • "The Intelligence of the School" & Tutor to Alexander',
+        bio: [
+          'Born in northern Greece, Aristotle studied at Plato’s Academy for 20 years before tutoring young <strong>Alexander the Great</strong> in Macedon and later founding his own school in Athens, the <strong>Lyceum</strong>.',
+          'He invented formal deductive logic using <strong>syllogisms</strong> (drawing a valid conclusion from two true premises), laying the groundwork for the modern scientific method.',
+          'In politics, Aristotle warned against both tyrants above the law and mob manipulation—arguing that a <strong>Constitutional Government</strong> limited by written laws works best in practice.'
+        ],
+        quotes: [
+          '“Well begun is half done.”',
+          '“We should behave to our friends as we would wish our friends to behave to us.”',
+          '“Liars when they speak the truth are not believed.”',
+          '“Law is order, and good law is good order.”',
+          '“I have gained this by philosophy: that I do without being commanded what others do only from fear of the law.”'
+        ]
+      }
+    };
 
-    function renderDemocracyCompare() {
-      const box = document.getElementById('democracy-compare-quiz');
-      if (!box) return;
+    function showPhilosopherStation(key) {
+      ['socrates', 'plato', 'aristotle'].forEach(k => {
+        const btn = document.getElementById(`phil-tab-${k}`);
+        if (!btn) return;
+        btn.className = k === key
+          ? 'bg-amber-600 text-white text-xs sm:text-sm font-bold py-3 px-3 rounded-xl transition text-center shadow'
+          : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs sm:text-sm font-bold py-3 px-3 rounded-xl transition text-center';
+      });
+      const data = PHILOSOPHER_STATIONS[key];
+      const box = document.getElementById('philosopher-station-display');
+      if (!box || !data) return;
       box.innerHTML = `
-        <p class="text-xs sm:text-sm text-slate-800">Which statement best captures BOTH the strength and the limitation of Athenian democracy compared to modern democracies?</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button onclick="checkDemCompare(true)" class="text-left p-3 rounded-xl bg-white hover:bg-amber-100 border border-amber-400 text-xs text-slate-900 font-semibold transition">
-            Athenian citizens had direct voting power in the Assembly, but citizenship excluded women, enslaved people, and foreigners—unlike modern universal suffrage.
-          </button>
-          <button onclick="checkDemCompare(false)" class="text-left p-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs text-slate-800 font-medium transition">
-            Athens elected a president every four years and allowed every resident in the city to vote.
-          </button>
+        <h4 class="font-classical text-base sm:text-lg font-bold text-amber-300">${data.name}</h4>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Main Ideas &amp; Historical Impact:</div>
+            <ul class="space-y-2 list-disc pl-4">
+              ${data.bio.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="lg:col-span-5 bg-slate-950 border border-amber-500/30 rounded-xl p-3.5 space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Primary-Source Quotes on the Wall:</div>
+            ${data.quotes.map(q => `<blockquote class="text-xs italic text-amber-100/95 border-l-2 border-amber-500 pl-2.5 py-0.5">${q}</blockquote>`).join('')}
+          </div>
         </div>
-        <div id="dem-compare-fb" class="hidden text-xs font-bold"></div>
       `;
     }
 
-    function checkDemCompare(ok) {
-      const fb = document.getElementById('dem-compare-fb');
-      fb.classList.remove('hidden');
-      if (ok) {
-        fb.className = 'text-xs font-bold text-emerald-700';
-        fb.textContent = '✓ Well analyzed! Athens pioneered citizen voting and rule of law, though modern democracies expanded rights to all adult citizens.';
-        addXP(15);
-      } else {
-        fb.className = 'text-xs font-bold text-rose-700';
-        fb.textContent = '✗ Try again—Athens practiced direct democracy (not electing a president) and restricted voting to free native-born men.';
-      }
-    }
-
-    function renderStage3PolisQuestions() {
-      const container = document.getElementById('stage3-polis-questions');
-      if (!container) return;
-      container.innerHTML = STAGE3_QUESTIONS.map(q => `
-        <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-4">
-          <p class="text-sm font-semibold text-white mb-2">${q.prompt}</p>
-          <div class="space-y-2">
-            ${q.options.map((opt, idx) => `
-              <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-950/70 hover:bg-slate-800 border border-slate-800 cursor-pointer text-xs sm:text-sm text-slate-200">
-                <input type="radio" name="${q.id}" value="${idx}" class="mt-0.5 accent-amber-500" />
-                <span>${opt}</span>
-              </label>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function completeStage3Polis() {
-      let score = 0;
-      let allAnswered = true;
-      STAGE3_QUESTIONS.forEach(q => {
-        const picked = document.querySelector(`input[name="${q.id}"]:checked`);
-        if (!picked) {
-          allAnswered = false;
-          return;
-        }
-        if (parseInt(picked.value, 10) === q.correct) score++;
-      });
-      if (!allAnswered) {
-        showToast('Please answer both Polis & Conflict questions before continuing!');
-        return;
-      }
-      state.stageScores.stage3 = score;
-      unlockRelic('relic3', 40);
-      goToStage(4);
-    }
-
-    // -------------------- STAGE 4: SOCRATES, PAINTING PREDICTION & ARISTOTLE --------------------
     function unlockSocratesVideo() {
       const text = document.getElementById('socrates-painting-prediction').value.trim();
       const err = document.getElementById('socrates-pred-err');
@@ -2593,6 +2697,7 @@
       const studentDisplay = state.firstName ? `${state.firstName} ${state.lastInitial}.` : 'Guest Seeker';
       const scoreDisplay = `${correctCount}/7 (${Math.round((correctCount / 7) * 100)}%)`;
       const principle = document.getElementById('reflection-principle').value;
+      const quoteNote = (document.getElementById('philosopher-quote-reflection')?.value || '').trim();
       const paintingPred = (document.getElementById('socrates-painting-prediction')?.value || '').trim();
       const mediaNote = (document.getElementById('alex-media-note')?.value || '').trim();
       const timestamp = new Date().toLocaleString();
@@ -2610,6 +2715,16 @@
       document.getElementById('rec-principle').textContent = principle;
       document.getElementById('rec-reflection').textContent = `"${reflection}"`;
       document.getElementById('rec-timestamp').textContent = `Completed: ${timestamp}`;
+
+      const recQuoteEl = document.getElementById('rec-quote-note');
+      if (recQuoteEl) {
+        if (quoteNote) {
+          recQuoteEl.textContent = `Philosopher Quote Station Insight: "${quoteNote}"`;
+          recQuoteEl.classList.remove('hidden');
+        } else {
+          recQuoteEl.classList.add('hidden');
+        }
+      }
 
       const recPredEl = document.getElementById('rec-painting-pred');
       if (paintingPred) {
@@ -2647,6 +2762,7 @@
         `Verification Code: ${code}`,
         `Chosen Wisdom Principle: ${principle}`,
         `Reflection: "${reflection}"`,
+        quoteNote ? `Philosopher Quote Reflection: "${quoteNote}"` : '',
         paintingPred ? `Death of Socrates Prediction: "${paintingPred}"` : '',
         mediaNote ? `Alexander Field Note: "${mediaNote}"` : '',
         `Completed: ${timestamp}`
