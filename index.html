@@ -160,16 +160,16 @@
     <!-- ==================== STAGE 0: WELCOME & SEEKER REGISTRATION ==================== -->
     <section id="stage-0" class="space-y-6">
       <div class="shadow-card greek-border rounded-2xl overflow-hidden relative">
-        <!-- Classical Wikimedia Commons Hero Painting: Ideal View of the Acropolis in Athens -->
+        <!-- Classical Hero Painting: Ideal View of the Acropolis in Athens (Self-Hosted in Repo) -->
         <div class="relative h-64 sm:h-80 lg:h-96 w-full overflow-hidden bg-slate-950 border-b border-amber-600/40">
           <img
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Leo_von_Klenze_-_Ideal_View_of_the_Acropolis_and_the_Areopagus_in_Athens_-_WGA12202.jpg/960px-Leo_von_Klenze_-_Ideal_View_of_the_Acropolis_and_the_Areopagus_in_Athens_-_WGA12202.jpg"
+            src="./acropolis-cover.jpg"
             onerror="this.style.display='none'; document.getElementById('hero-fallback-art').classList.remove('hidden');"
             alt="Ideal View of the Acropolis and the Areopagus in Athens, painted by Leo von Klenze in 1846"
             class="w-full h-full object-cover object-center scale-[1.01]"
           />
 
-          <!-- Rich Painted-Style Fallback Canvas (if Wikimedia is blocked by school network) -->
+          <!-- Rich Painted-Style Fallback Canvas (displays automatically until acropolis-cover.jpg is uploaded) -->
           <div id="hero-fallback-art" class="hidden absolute inset-0 w-full h-full">
             <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
               <defs>
